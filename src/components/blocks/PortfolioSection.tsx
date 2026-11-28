@@ -45,7 +45,8 @@ export function PortfolioSection({ data }: { data: Data }) {
                       alt=""
                       width={cat.image.width ?? 600}
                       height={cat.image.height ?? 400}
-                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"
+                      // Shown at most 160px high: request only the width that height needs.
+                      sizes={`${Math.min(360, Math.round((160 * (cat.image.width ?? 600)) / (cat.image.height ?? 400)))}px`}
                       className="max-h-40 w-auto object-contain"
                     />
                   </div>

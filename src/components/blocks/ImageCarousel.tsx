@@ -117,10 +117,10 @@ export function ImageCarousel({
                   fill
                   sizes="(min-width: 1536px) 1536px, 100vw"
                   className="object-contain"
-                  priority={priority && i === 0}
                   // Slides sit side by side in a horizontal scroller; Safari/Firefox don't reliably
-                  // lazy-load images there, so off-screen slides would appear blank when they rotate in.
-                  loading={priority && i === 0 ? undefined : "eager"}
+                  // lazy-load images there, so off-screen slides load eagerly – but at low priority,
+                  // so React doesn't preload them and they don't compete with the visible first slide.
+                  {...(priority && i === 0 ? { preload: true } : { loading: "eager" as const, fetchPriority: "low" as const })}
                 />
               )}
               {s.title && (

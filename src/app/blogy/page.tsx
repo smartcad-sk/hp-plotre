@@ -30,7 +30,7 @@ export default function BlogPage() {
       <Section>
         <Container>
           <ul className="grid gap-6 md:grid-cols-3">
-            {posts.map((p) => (
+            {posts.map((p, i) => (
               <li key={p.route}>
                 <Card
                   href={p.route}
@@ -38,6 +38,7 @@ export default function BlogPage() {
                   image={p.thumbnail}
                   imageFit="cover"
                   headingLevel={2}
+                  preload={i === 0}
                   eyebrow={dateFmt.format(new Date(p.date))}
                 >
                   <p className="line-clamp-3">{p.description}</p>

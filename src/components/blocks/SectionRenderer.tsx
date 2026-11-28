@@ -17,7 +17,16 @@ import { Html5Video } from "./Html5Video";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
 /** Maps imported WordPress sections to design-system blocks. */
-export function SectionRenderer({ sections, pageTitle }: { sections: Data[]; pageTitle: string }) {
+export function SectionRenderer({
+  sections,
+  pageTitle,
+  preloadFirst = true,
+}: {
+  sections: Data[];
+  pageTitle: string;
+  /** False when the page already preloads its main picture (product hero) – one preload per page. */
+  preloadFirst?: boolean;
+}) {
   // Carousels are landmarks (region) – each needs a unique name.
   const isGallery = (s: Data) =>
     s.type === "slider" && s.slides.some((sl) => sl.image) && !(s.slides.length === 1 && (s.slides[0].title || s.slides[0].excerpt));
@@ -25,7 +34,7 @@ export function SectionRenderer({ sections, pageTitle }: { sections: Data[]; pag
   let galleryNo = 0;
   let sliderNo = 0;
   // A slider right at the top of the content is likely the LCP element – preload its first image.
-  const firstIsSlider = sections.findIndex(isGallery) <= 1 && sections.findIndex(isGallery) >= 0;
+  const firstIsSlider = preloadFirst && sections.findIndex(isGallery) <= 1 && sections.findIndex(isGallery) >= 0;
   const galleryLabel = () => (galleries > 1 ? `Galéria ${++galleryNo} – ${pageTitle}` : `Galéria – ${pageTitle}`);
   return (
     <>
