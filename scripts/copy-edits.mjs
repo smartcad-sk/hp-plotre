@@ -119,7 +119,8 @@ const REWRITES = [
   {
     route: "/",
     find: "DOVOZ PLOTRA",
-    html: "<p><em>O všetko sa postaráme:</em> dovoz plotra · montáž · zapojenie do siete · inštalácia · testovanie · zaškolenie užívateľov</p>",
+    // &nbsp; keeps each "·" at the end of a line (never starting one) and each item in one piece.
+    html: "<p><em>O všetko sa postaráme:</em> dovoz&nbsp;plotra&nbsp;· montáž&nbsp;· zapojenie&nbsp;do&nbsp;siete&nbsp;· inštalácia&nbsp;· testovanie&nbsp;· zaškolenie&nbsp;užívateľov</p>",
   },
   {
     route: "/",
