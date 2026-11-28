@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import { currentPageType, track } from "@/lib/analytics";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
+import { cardHeading, cardSurface } from "@/components/ui/surface";
+import { cn } from "@/lib/cn";
 
 const fieldClass =
   "block w-full rounded-(--radius-control) border border-line bg-white px-3.5 py-2.5 text-base text-ink " +
@@ -76,9 +78,9 @@ export function ContactForm({ heading = "Napíšte nám" }: { heading?: string }
       noValidate
       onSubmit={onSubmit}
       aria-labelledby={`${uid}-heading`}
-      className="space-y-5 rounded-(--radius-card) border border-line bg-white p-5 text-ink shadow-(--shadow-card) sm:p-8"
+      className={cn("space-y-5 p-5 sm:p-8", cardSurface)}
     >
-      <h3 id={`${uid}-heading`} className="font-display text-xl font-semibold text-brand-900">
+      <h3 id={`${uid}-heading`} className={cn("font-display text-xl font-semibold", cardHeading)}>
         {heading}
       </h3>
       <p className="text-sm text-ink-muted">Polia označené * sú povinné.</p>

@@ -3,7 +3,9 @@ import Link from "next/link";
 import type { ContentSection } from "@/lib/content";
 import { tidyHeading } from "@/lib/normalize";
 import { Container } from "@/components/ui/Container";
+import { cardHeading, cardPadding, cardSurface } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
+import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 
@@ -30,7 +32,11 @@ export function PortfolioSection({ data }: { data: Data }) {
             {data.categories.map((cat) => (
               <li
                 key={cat.title}
-                className="flex w-full min-w-0 flex-col rounded-(--radius-card) border border-line bg-white p-5 shadow-(--shadow-card) sm:w-[calc((100%-1.5rem)/2)] sm:p-6 lg:w-[calc((100%-3rem)/3)]"
+                className={cn(
+                  "flex w-full min-w-0 flex-col sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]",
+                  cardSurface,
+                  cardPadding,
+                )}
               >
                 {cat.image && (
                   <div className="mb-4 flex h-40 items-center justify-center">
@@ -44,7 +50,7 @@ export function PortfolioSection({ data }: { data: Data }) {
                     />
                   </div>
                 )}
-                <Heading level={3} size="md" className="text-brand-800">
+                <Heading level={3} size="md" className={cardHeading}>
                   {cat.href ? (
                     <Link href={cat.href} className="underline-offset-4 hover:underline">
                       {cat.title}
