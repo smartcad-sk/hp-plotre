@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { IntroBand } from "@/components/layout/IntroBand";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ContactDetails } from "./ContactDetails";
 import { ContactForm } from "./ContactForm";
+import { ContactFormSection } from "./ContactFormSection";
+import { ContactLinks } from "./ContactLinks";
+import { ProductHero } from "./ProductHero";
 import { ContentSection } from "./ContentSection";
 import { CtaBand } from "./CtaBand";
 import { ImageCarousel } from "./ImageCarousel";
@@ -99,3 +103,34 @@ export const Form: StoryObj = {
 };
 
 export const ClosingCta: StoryObj = { name: "CTA band", render: () => <CtaBand /> };
+
+export const Product: StoryObj = {
+  name: "Product hero (every product page)",
+  render: () => (
+    <ProductHero
+      pageTitle="HP DesignJet T850 Printer"
+      data={{
+        title: "36-palcová farebná veľkoformátová tlačiareň",
+        excerptHtml: "<p>s automatickým prepínaním tlače medzi rolkou a zásobníkom na A4/A3 listy</p>",
+        actions: [
+          { href: "https://kancelaria.smartcad.sk/t850-36in/", label: "Objednať v e-shope" },
+          { href: "https://hpplotre.sk/spec.pdf", label: "Technická špecifikácia" },
+          { href: "https://www.youtube.com/watch?v=xCwBoPzfnTo", label: "Pozrieť video" },
+        ],
+      }}
+    />
+  ),
+};
+
+export const Contacts: StoryObj = {
+  name: "Contact links / details / form section",
+  render: () => (
+    <>
+      <div className="p-6">
+        <ContactLinks service />
+      </div>
+      <ContactFormSection />
+      <ContactDetails />
+    </>
+  ),
+};

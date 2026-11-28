@@ -4,6 +4,9 @@ import type { ContentImage } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { Heading } from "./Heading";
 import { Icon } from "./Icon";
+import { cardHeading, cardPadding, cardSurface } from "./surface";
+
+export { cardHeading, cardPadding, cardSurface };
 
 type CardProps = {
   title?: string;
@@ -35,7 +38,8 @@ export function Card({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-(--radius-card) border border-line bg-surface text-ink shadow-(--shadow-card)",
+        "group relative flex h-full flex-col overflow-hidden",
+        cardSurface,
         href && "transition-shadow hover:shadow-(--shadow-card-hover) focus-within:shadow-(--shadow-card-hover)",
         className,
       )}
@@ -51,10 +55,10 @@ export function Card({
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+      <div className={cn("flex flex-1 flex-col gap-3", cardPadding)}>
         {eyebrow && <p className="text-sm font-medium text-brand-700">{eyebrow}</p>}
         {title && (
-          <Heading level={headingLevel} size="md" className="text-brand-900">
+          <Heading level={headingLevel} size="md" className={cardHeading}>
             {href ? (
               <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
                 {title}

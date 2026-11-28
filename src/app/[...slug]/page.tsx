@@ -7,6 +7,7 @@ import { SectionRenderer } from "@/components/blocks/SectionRenderer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { IntroBand } from "@/components/layout/IntroBand";
+import { ProductHero } from "@/components/blocks/ProductHero";
 import { Container } from "@/components/ui/Container";
 import { Prose } from "@/components/ui/Prose";
 import {
@@ -143,7 +144,7 @@ async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) 
   const page = getPage(route);
   if (!page) notFound();
 
-  const { title, leadHtml, intro, sections } = normalizePage(page);
+  const { title, leadHtml, intro, hero, sections } = normalizePage(page);
   const crumbs = breadcrumbFor(route);
   const product = isProductRoute(route);
 
@@ -152,6 +153,7 @@ async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) 
       <JsonLd data={breadcrumbLd([...crumbs, { label: displayTitle(page), href: route }])} />
       <PageHeader title={title} leadHtml={leadHtml} crumbs={crumbs} pageType={pageTypeFor(route)} />
       {intro && <IntroBand data={intro} />}
+      {hero && <ProductHero data={hero} pageTitle={title} />}
       <SectionRenderer sections={sections} pageTitle={title} />
       {route !== "/kontakt" && (
         <CtaBand

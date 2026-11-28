@@ -1,5 +1,6 @@
 import type { ContentSection, Page } from "./content";
-import { displayTitle } from "./content";
+import type { ContentImage, ContentLink } from "./content";
+import { displayTitle, isProductRoute } from "./content";
 
 const strip = (html?: string) => (html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
@@ -49,6 +50,130 @@ function collapseLinkSliders(sections: ContentSection[]): ContentSection[] {
 
 export type IntroBand = { title: string; excerptHtml?: string; actions: { href: string; label: string }[] };
 
+/** Product page opening block: picture, subtitle, short text and the spec / e-shop / video buttons. */
+export type ProductHero = { title?: string; excerptHtml?: string; image?: ContentImage; actions: ContentLink[] };
+
+const isPdf = (href: string) => /\.pdf($|\?)/i.test(href);
+const isShop = (href: string) => /kancelaria\.smartcad\.sk|myshoptet\.com\/(?!user\/documents)/i.test(href);
+const isVideo = (href: string) => /youtu\.?be|\.mp4($|\?)/i.test(href);
+
+/** One wording for the same kind of link everywhere ("Zakúpiť na e-shope", "Chcem prejsť do e-shopu…" → one label). */
+export function actionLabel(href: string, label: string) {
+  if (isPdf(href)) return "Technická špecifikácia";
+  if (isShop(href)) return /náplne|rolky|spotrebn/i.test(label) ? "Spotrebný materiál v e-shope" : "Objednať v e-shope";
+  if (isVideo(href)) return "Pozrieť video";
+  return label;
+}
+
+/** Generic labels; when two links would read the same (24-in and 36-in spec), the specific wording stays. */
+export function tidyActions(actions: ContentLink[]): ContentLink[] {
+  const seen = new Set<string>();
+  const unique = actions.filter((a) => !seen.has(a.href) && seen.add(a.href));
+  const generic = unique.map((a) => actionLabel(a.href, a.label));
+  return unique.map((a, i) => ({
+    href: a.href,
+    label:
+      generic.filter((g) => g === generic[i]).length > 1
+        ? decode(a.label).replace(/[<>»«“”]+/g, "").replace(/(\d+)\s*$/, "$1\"").replace(/\s+/g, " ").trim()
+        : generic[i],
+  }));
+}
+
+/** Order: e-shop (primary) → spec PDF → video → anything else. */
+function sortActions(actions: ContentLink[]) {
+  const rank = ({ href, label }: ContentLink) =>
+    isShop(href) && !label.startsWith("Spotrebný") ? 0 : isPdf(href) ? 1 : isVideo(href) ? 2 : 3;
+  return tidyActions(actions).sort((a, b) => rank(a) - rank(b));
+}
+
+/** Short text with exactly one spec / e-shop link ("technická špecifikácia … na stiahnutie"). */
+function actionFromHtml(html?: string): ContentLink | null {
+  if (!html) return null;
+  const links = [...html.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  if (links.length !== 1 || strip(decode(html)).length > 120) return null;
+  const href = links[0][1];
+  return isPdf(href) || isShop(href) ? { href, label: actionLabel(href, strip(links[0][2])) } : null;
+}
+
+/**
+ * Product pages were built from two different Layers templates (title band + columns, or a
+ * large hero slide + link bars). Both are reduced to one structure: a ProductHero with the
+ * picture, subtitle, text and every spec / e-shop / video button, followed by the content.
+ */
+function productHero(sections: ContentSection[], intro: IntroBand | undefined): ProductHero | undefined {
+  const actions: ContentLink[] = [...(intro?.actions ?? [])];
+  let hero: ProductHero | undefined;
+
+  const first = sections[0];
+  if (!intro && first?.type === "slider" && first.slides.length <= 2 && first.slides[0].image && first.slides.every((x) => x.image && x.title)) {
+    const sl = first.slides[0];
+    // A second model slide (T520 24-in / 36-in) stays as its own image + text block.
+    if (first.slides.length === 2) first.slides.shift();
+    else sections.shift();
+    hero = { title: sl.title, excerptHtml: sl.excerpt, image: sl.image, actions };
+    if (sl.link) actions.push({ href: sl.link, label: "Pozrieť video" });
+  } else if (intro) {
+    hero = { title: intro.title, excerptHtml: intro.excerptHtml, actions };
+    // The gallery that follows supplies the picture; it keeps the remaining views.
+    const gallery = sections.slice(0, 2).find((s) => s.type === "slider" && s.slides.filter((x) => x.image).length >= 2);
+    if (gallery?.type === "slider") {
+      hero.image = gallery.slides.find((x) => x.image)!.image;
+      if (gallery.slides.length >= 3) gallery.slides.splice(gallery.slides.findIndex((x) => x.image), 1);
+    }
+  }
+
+  // Spec / e-shop links scattered over the page (link bars, one-link text slides, button columns).
+  for (let i = sections.length - 1; i >= 0; i--) {
+    const s = sections[i];
+    if (s.type === "links") {
+      actions.push(...s.links);
+      sections.splice(i, 1);
+    } else if (s.type === "slider" && s.slides.every((sl) => !sl.image)) {
+      s.slides = s.slides.filter((sl) => {
+        const a = !sl.title ? actionFromHtml(sl.excerpt) : null;
+        if (a) actions.push(a);
+        return !a;
+      });
+      if (s.slides.length === 0) sections.splice(i, 1);
+    } else if (s.type === "content") {
+      // Text band that is only "stiahnuť technickú špecifikáciu".
+      const bandAction = !s.title && s.columns.length === 0 ? actionFromHtml(s.excerpt) : null;
+      if (bandAction) {
+        actions.push(bandAction);
+        sections.splice(i, 1);
+        continue;
+      }
+      s.columns = s.columns.filter((c) => {
+        const a = !c.title && !c.image && singleLinkColumn(c.html);
+        const keep = !(a && (isPdf(a.href) || isShop(a.href)));
+        if (!keep && a) actions.push(a);
+        return keep;
+      });
+      if (s.columns.length === 0 && !s.title && !s.excerpt) sections.splice(i, 1);
+    }
+  }
+
+  if (!hero && actions.length) hero = { actions };
+  if (hero) hero.actions = sortActions(actions);
+  return hero;
+}
+
+/** Layers text slides with headings ("Odolné výtlačky…", "Jednoduché ovládanie…") are feature points → cards. */
+function textSlidesToCards(sections: ContentSection[]): ContentSection[] {
+  return sections.map((s) =>
+    s.type === "slider" && s.slides.length > 1 && s.slides.every((sl) => !sl.image && sl.title)
+      ? {
+          type: "content",
+          id: s.id,
+          columns: s.slides.map((sl) => ({ span: s.slides.length >= 3 ? 4 : 6, title: sl.title, html: sl.excerpt })),
+        }
+      : s,
+  );
+}
+
+/** Leftover builder titles that carry no words (".", "-"). */
+const junkTitle = (t?: string) => !!t && !/[\p{L}\d]/u.test(t);
+
 /**
  * Turns the Layers-builder section list into the original page structure, cleaned up:
  *  - first title band → page header (the page's only <h1>),
@@ -86,6 +211,14 @@ export function normalizePage(page: Page) {
     }
   }
 
+  for (const s of sections) if (s.type === "content" && junkTitle(s.title)) s.title = undefined;
+
+  let hero: ProductHero | undefined;
+  if (isProductRoute(page.route)) {
+    hero = productHero(sections, intro);
+    intro = undefined;
+  }
+
   const merged: ContentSection[] = [];
   for (let i = 0; i < sections.length; i++) {
     const s = sections[i];
@@ -98,7 +231,9 @@ export function normalizePage(page: Page) {
     }
   }
 
-  return { title, leadHtml, intro, sections: merged };
+  for (const s of merged) if (s.type === "links") s.links = tidyActions(s.links);
+  if (intro) intro.actions = tidyActions(intro.actions);
+  return { title, leadHtml, intro, hero, sections: textSlidesToCards(merged) };
 }
 
 /** A column that only contains one link (WordPress "button" made from a paragraph). */
