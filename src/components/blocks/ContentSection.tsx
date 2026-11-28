@@ -4,6 +4,7 @@ import { toneFromColor } from "@/lib/content";
 import { singleLinkColumn, tidyHeading } from "@/lib/normalize";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/Button";
+import { cardHeading, cardPadding, cardSurface } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Prose } from "@/components/ui/Prose";
@@ -151,7 +152,8 @@ function Column({ col, dark, headingLevel }: { col: ContentColumn; dark: boolean
         isPanel && panelTone === "brand" && "bg-brand-600 text-white",
         isPanel && panelTone === "brand-strong" && "bg-brand-700 text-white",
         isPanel && panelTone === "brand-dark" && "bg-brand-800 text-white",
-        !isPanel && !dark && "rounded-(--radius-card) border border-line bg-white p-5 shadow-(--shadow-card) sm:p-6",
+        !isPanel && !dark && !col.plain && cn(cardSurface, cardPadding),
+        col.plain && "py-2",
       )}
     >
       {iconAside ? <div className="shrink-0">{image}</div> : image}
@@ -159,7 +161,7 @@ function Column({ col, dark, headingLevel }: { col: ContentColumn; dark: boolean
         {/* Media first, like image panels: video, then heading and text. */}
         {col.youtubeId && <YouTubeEmbed id={col.youtubeId} title={col.title ? tidyHeading(col.title) : "Video"} />}
         {col.title && (
-          <Heading level={headingLevel} size="md" className={panelDark ? "text-white" : "text-brand-800"}>
+          <Heading level={headingLevel} size="md" className={panelDark ? "text-white" : cardHeading}>
             {tidyHeading(col.title)}
           </Heading>
         )}
@@ -236,9 +238,11 @@ export function ContentSection({ data }: { data: Data }) {
   const dark = isDarkTone(tone);
   const headingId = data.title ? `${data.id}-title` : undefined;
 
-  // Original layout: a coloured title band above the content grid.
-  if (data.titleBg && !data.bgImage) {
-    const bandTone = toneFromColor(data.titleBg);
+  // One rule for section titles: a titled grid of panels always gets the coloured title band
+  // above it (like the portfolio and contact-form blocks); text-only sections keep an inline heading.
+  if (data.title && data.columns.length > 0 && !data.bgImage) {
+    const original = toneFromColor(data.titleBg);
+    const bandTone = isDarkTone(original) ? original : "brand";
     return (
       <section aria-labelledby={headingId}>
         <Section as="div" tone={bandTone} spacing="sm">

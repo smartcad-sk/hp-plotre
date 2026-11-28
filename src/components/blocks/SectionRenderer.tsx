@@ -7,9 +7,12 @@ import { slideLinkLabel, tidyHeading } from "@/lib/normalize";
 import { Heading } from "@/components/ui/Heading";
 import { Prose } from "@/components/ui/Prose";
 import { Section } from "@/components/ui/Section";
+import { cardHeading, cardPadding, cardSurface } from "@/components/ui/surface";
+import { cn } from "@/lib/cn";
 import { ContactDetails } from "./ContactDetails";
 import { ContentSection } from "./ContentSection";
 import { ImageCarousel } from "./ImageCarousel";
+import { PortfolioSection } from "./PortfolioSection";
 import { Html5Video } from "./Html5Video";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
@@ -28,6 +31,8 @@ export function SectionRenderer({ sections, pageTitle }: { sections: Data[]; pag
     <>
       {sections.map((s, i) => {
         switch (s.type) {
+          case "portfolio":
+            return <PortfolioSection key={s.id + i} data={s} />;
           case "content":
             return <ContentSection key={s.id + i} data={s} />;
           case "slider": {
@@ -53,19 +58,20 @@ export function SectionRenderer({ sections, pageTitle }: { sections: Data[]; pag
               const headingId = `${s.id}-title`;
               return (
                 <Section key={s.id + i} aria-labelledby={only.title ? headingId : undefined}>
-                  <Container className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                  <Container>
+                  <div className={cn("grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8", cardSurface, cardPadding)}>
                     <Image
                       src={only.image.src}
                       alt={only.image.alt}
                       width={only.image.width ?? 600}
                       height={only.image.height ?? 400}
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="mx-auto h-auto max-h-80 w-full rounded-(--radius-card) object-contain"
+                      className="mx-auto h-auto max-h-80 w-full rounded-lg object-contain"
                       style={{ maxWidth: only.image.width ? `min(100%, ${only.image.width}px)` : undefined }}
                     />
                     <div className="space-y-4">
                       {only.title && (
-                        <Heading id={headingId} level={2} size="xl" className="text-brand-900">
+                        <Heading id={headingId} level={2} size="md" className={cardHeading}>
                           {tidyHeading(only.title)}
                         </Heading>
                       )}
@@ -76,11 +82,13 @@ export function SectionRenderer({ sections, pageTitle }: { sections: Data[]; pag
                         </ButtonLink>
                       )}
                     </div>
+                  </div>
                   </Container>
                 </Section>
               );
             }
-            const captioned = s.slides.filter((sl) => sl.excerpt);
+            // Layers often repeats the same caption on every slide – show each text once.
+            const captioned = s.slides.filter((sl, k, all) => sl.excerpt && all.findIndex((o) => o.excerpt === sl.excerpt) === k);
             const no = ++sliderNo;
             return (
               <Section key={s.id + i} spacing="sm">
@@ -122,12 +130,14 @@ export function SectionRenderer({ sections, pageTitle }: { sections: Data[]; pag
           case "video":
             return (
               <Section key={s.id + i} spacing="sm">
-                <Container size="prose">
+                <Container>
+                  <div className="mx-auto max-w-4xl">
                   {s.youtubeId ? (
                     <YouTubeEmbed id={s.youtubeId} title={s.title ?? `Video – ${pageTitle}`} />
                   ) : (
                     <Html5Video src={s.src!} title={s.title ?? `Video – ${pageTitle}`} />
                   )}
+                  </div>
                 </Container>
               </Section>
             );

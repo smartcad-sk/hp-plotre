@@ -5,7 +5,9 @@ import { ContactFormSection } from "@/components/blocks/ContactFormSection";
 import { IntroBand } from "@/components/layout/IntroBand";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { JsonLd, breadcrumbLd, organizationLd } from "@/components/seo/JsonLd";
+import { cardSurface, cardPadding } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { cn } from "@/lib/cn";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { contactPeople } from "@/lib/site";
@@ -54,7 +56,7 @@ export default function ContactPage() {
           </Heading>
           <ul className="grid gap-4 sm:grid-cols-2 lg:max-w-4xl">
             {contactPeople.map((p) => (
-              <li key={p.email} className="flex items-center gap-4 rounded-(--radius-card) border border-line bg-white p-4 shadow-(--shadow-card) sm:p-5">
+              <li key={p.email} className={cn("flex items-center gap-4", cardSurface, cardPadding)}>
                 <Image src={p.photo} alt="" width={96} height={96} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
                 <div className="min-w-0">
                   <p className="font-display text-lg font-semibold">{p.name}</p>
