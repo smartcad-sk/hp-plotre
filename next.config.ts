@@ -64,7 +64,16 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Vercel's own addresses (hp-plotre.vercel.app, previews) duplicate hpplotre.sk – keep them out
+      // of search results. The real domain never matches, so it is indexed normally.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
   },
   async redirects() {
     // Old WordPress URLs that duplicated content or were artifacts.
