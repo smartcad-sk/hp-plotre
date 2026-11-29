@@ -88,8 +88,13 @@ export default function Page({ params }: PageProps<"/[...slug]">) {
   );
 }
 
+/** At least a screen tall, so the footer never flashes into view while the next page streams in. */
 function PageHeaderPlaceholder() {
-  return <div aria-hidden="true" className="h-40 bg-brand-700 sm:h-48" />;
+  return (
+    <div aria-hidden="true" className="min-h-dvh">
+      <div className="h-40 bg-brand-700 sm:h-48" />
+    </div>
+  );
 }
 
 async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) {
