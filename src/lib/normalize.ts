@@ -48,7 +48,7 @@ function collapseLinkSliders(sections: ContentSection[]): ContentSection[] {
   return out;
 }
 
-export type IntroBand = { title: string; excerptHtml?: string; actions: { href: string; label: string }[] };
+export type IntroBand = { title: string; excerptHtml?: string; steps?: string[]; actions: { href: string; label: string }[] };
 
 /** Product page opening block: picture, subtitle, short text and the spec / e-shop / video buttons. */
 export type ProductHero = { title?: string; excerptHtml?: string; image?: ContentImage; actions: ContentLink[] };
@@ -205,7 +205,7 @@ export function normalizePage(page: Page) {
     const links = top.columns.map((c) => (!c.title && !c.image ? singleLinkColumn(c.html) : null));
     if (links.every(Boolean)) {
       sections.shift();
-      intro = { title: top.title, excerptHtml: top.excerpt, actions: links as { href: string; label: string }[] };
+      intro = { title: top.title, excerptHtml: top.excerpt, steps: top.steps, actions: links as { href: string; label: string }[] };
       // Spec / e-shop link bars that directly follow belong to the intro as well.
       if (sections[0]?.type === "links") intro.actions.push(...(sections.shift() as { links: IntroBand["actions"] }).links);
     }
@@ -224,7 +224,7 @@ export function normalizePage(page: Page) {
     const s = sections[i];
     const next = sections[i + 1];
     if (isTitleBand(s) && next?.type === "content" && !next.title && next.columns.length > 0) {
-      merged.push({ ...next, title: s.title, excerpt: s.excerpt ?? next.excerpt, titleBg: s.bg });
+      merged.push({ ...next, title: s.title, excerpt: s.excerpt ?? next.excerpt, steps: s.steps ?? next.steps, titleBg: s.bg });
       i++;
     } else {
       merged.push(s);

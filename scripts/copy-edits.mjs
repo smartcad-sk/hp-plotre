@@ -119,8 +119,8 @@ const REWRITES = [
   {
     route: "/",
     find: "DOVOZ PLOTRA",
-    // &nbsp; keeps each "·" at the end of a line (never starting one) and each item in one piece.
-    html: "<p><em>O všetko sa postaráme:</em> dovoz&nbsp;plotra&nbsp;· montáž&nbsp;· zapojenie&nbsp;do&nbsp;siete&nbsp;· inštalácia&nbsp;· testovanie&nbsp;· zaškolenie&nbsp;užívateľov</p>",
+    // The six services render as numbered steps from STEP_LISTS below.
+    html: "<p><em>O všetko sa postaráme – od dovozu po zaškolenie:</em></p>",
   },
   {
     route: "/",
@@ -268,6 +268,15 @@ const REMOVE_IMAGE_SLIDERS = [
 ];
 
 /** Columns shown as standard text instead of a card. */
+/** Short service sequences shown as numbered steps (the original used an emoji per item). */
+const STEP_LISTS = [
+  {
+    route: "/",
+    excerpt: "O všetko sa postaráme",
+    items: ["Dovoz plotra", "Montáž", "Zapojenie do siete", "Inštalácia", "Testovanie", "Zaškolenie užívateľov"],
+  },
+];
+
 const PLAIN_COLUMNS = [{ route: "/stary_za_novy", title: "Ekologický zber a recyklácia" }];
 
 /** Bazár: price as "690 € bez DPH" right under the heading, long spec bullets split. */
@@ -334,6 +343,11 @@ export function applyCopyEdits(pages, posts) {
     const i = p?.sections.findIndex((s) => s.type === "slider" && s.slides.some((sl) => sl.image?.src.includes(image))) ?? -1;
     if (i >= 0) p.sections.splice(i, 1);
     else missed.push(`${route}: title image ${image}`);
+  }
+  for (const { route, excerpt, items } of STEP_LISTS) {
+    const sec = pages.find((x) => x.route === route)?.sections.find((x) => x.excerpt?.includes(excerpt));
+    if (sec) sec.steps = items;
+    else missed.push(`${route}: steps "${excerpt}"`);
   }
   for (const { route, title } of PLAIN_COLUMNS) {
     const col = pages.find((x) => x.route === route)?.sections.flatMap((s) => s.columns ?? []).find((c) => c.title === title);

@@ -24,6 +24,8 @@ export type ContentSection =
       id: string;
       title?: string;
       excerpt?: string;
+      /** Short sequence shown as numbered steps under the excerpt. */
+      steps?: string[];
       bg?: string;
       bgImage?: ContentImage;
       /** Colour of the original title band that headed this grid (rendered as its own band). */
