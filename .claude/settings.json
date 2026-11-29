@@ -9,7 +9,11 @@
       "Bash(npx playwright test*)",
       "Bash(git status*)",
       "Bash(git diff*)",
-      "Bash(git log*)"
+      "Bash(git log*)",
+      "mcp__Claude_Browser__find",
+      "mcp__Claude_Browser__read_console_messages",
+      "mcp__Claude_Browser__get_page_text",
+      "Bash(git fetch *)"
     ],
     "deny": [
       "Read(./.env)",
