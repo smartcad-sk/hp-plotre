@@ -8,15 +8,43 @@ import { Button } from "@/components/ui/Button";
 type Consent = { analytics: boolean; marketing: boolean; ts: number };
 const KEY = "hpplotre-consent-v1";
 const OPEN_EVENT = "hpplotre:open-consent";
+/** Ask again after 12 months (regulators expect consent to be renewed periodically). Mirrored in layout.tsx. */
+export const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+
+const isFresh = (c: Consent | null): c is Consent => !!c && Date.now() - (c.ts ?? 0) < CONSENT_MAX_AGE_MS;
 
 type GtagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; __gtmLoaded?: boolean };
 
 function readConsent(): Consent | null {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Consent) : null;
+    const c = raw ? (JSON.parse(raw) as Consent) : null;
+    return isFresh(c) ? c : null;
   } catch {
     return null;
+  }
+}
+
+/** Stored choice as a stable string for useSyncExternalStore; null when missing or expired. */
+function consentSnapshot(): string | null {
+  return readConsent() ? localStorage.getItem(KEY) : null;
+}
+
+/**
+ * Withdrawn consent must also remove what was already stored: Google Analytics (_ga, _ga_*, _gid,
+ * _gat*) and Ads (_gcl_*, _gac_*) cookies. They are set on the site's registrable domain, so try
+ * every parent domain of the current host as well as the host itself.
+ */
+function deleteCookies(prefixes: string[]) {
+  const names = document.cookie
+    .split(";")
+    .map((c) => c.split("=")[0].trim())
+    .filter((n) => prefixes.some((p) => n.startsWith(p)));
+  const parts = location.hostname.split(".");
+  const domains = [""];
+  for (let i = 0; i < parts.length - 1; i++) domains.push(`; domain=.${parts.slice(i).join(".")}`);
+  for (const n of names) {
+    for (const d of domains) document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
   }
 }
 
@@ -59,7 +87,7 @@ const subscribe = (cb: () => void) => {
 
 /** Opt-in cookie banner (GDPR / ePrivacy). Reopen from anywhere via `openConsentSettings()`. */
 export function ConsentManager() {
-  const stored = useSyncExternalStore(subscribe, () => localStorage.getItem(KEY), () => "ssr");
+  const stored = useSyncExternalStore(subscribe, consentSnapshot, () => "ssr");
   const [forcedOpen, setForcedOpen] = useState(false);
   const [details, setDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -88,6 +116,8 @@ export function ConsentManager() {
       /* private mode – consent applies to this page view only */
     }
     applyConsent(full);
+    if (!c.analytics) deleteCookies(["_ga", "_gid", "_gat"]);
+    if (!c.marketing) deleteCookies(["_gcl_", "_gac_"]);
     track({
       event: "consent_update",
       consent_analytics: c.analytics ? "granted" : "denied",
@@ -139,7 +169,8 @@ export function ConsentManager() {
         <Button size="sm" onClick={() => save({ analytics: true, marketing: true })}>
           Prijať všetko
         </Button>
-        <Button size="sm" variant="outline" onClick={() => save({ analytics: false, marketing: false })}>
+        {/* Same style as "Prijať všetko": rejecting must be as easy and as visible as accepting. */}
+        <Button size="sm" onClick={() => save({ analytics: false, marketing: false })}>
           Odmietnuť
         </Button>
         {details ? (
