@@ -7116,7 +7116,15 @@
         "type": "content",
         "id": "layers-widget-column-248",
         "title": "Využite naše viac ako 20-ročné skúsenosti s predajom a servisom HP plotrov",
-        "excerpt": "<p><em>O všetko sa postaráme:</em> dovoz&nbsp;plotra&nbsp;· montáž&nbsp;· zapojenie&nbsp;do&nbsp;siete&nbsp;· inštalácia&nbsp;· testovanie&nbsp;· zaškolenie&nbsp;užívateľov</p>",
+        "excerpt": "<p><em>O všetko sa postaráme – od dovozu po zaškolenie:</em></p>",
+        "steps": [
+          "Dovoz plotra",
+          "Montáž",
+          "Zapojenie do siete",
+          "Inštalácia",
+          "Testovanie",
+          "Zaškolenie užívateľov"
+        ],
         "bg": "#49a7b1",
         "columns": []
       },

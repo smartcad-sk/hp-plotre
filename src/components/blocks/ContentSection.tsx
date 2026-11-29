@@ -11,6 +11,7 @@ import { Prose } from "@/components/ui/Prose";
 import { Section, isDarkTone } from "@/components/ui/Section";
 import { ContactForm } from "./ContactForm";
 import { ContactFormSection } from "./ContactFormSection";
+import { Steps } from "./Steps";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
 type Data = Extract<ContentSectionData, { type: "content" }>;
@@ -217,7 +218,7 @@ function Grid({ data, dark }: { data: Data; dark: boolean }) {
 
 function Title({ data, dark, id }: { data: Data; dark: boolean; id?: string }) {
   if (!data.title && !data.excerpt) return null;
-  return (
+  const text = (
     <div className="max-w-3xl space-y-3">
       {data.title && (
         <Heading id={id} level={2} size="xl" className={dark ? "text-white" : "text-brand-900"}>
@@ -225,6 +226,13 @@ function Title({ data, dark, id }: { data: Data; dark: boolean; id?: string }) {
         </Heading>
       )}
       {data.excerpt && <Prose html={data.excerpt} invert={dark} className="text-lg" />}
+    </div>
+  );
+  if (!data.steps) return text;
+  return (
+    <div className="space-y-4">
+      {text}
+      <Steps items={data.steps} dark={dark} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { Prose } from "@/components/ui/Prose";
+import { Steps } from "@/components/blocks/Steps";
 
 /**
  * The original site's lighter teal subtitle band under the page title, e.g.
@@ -18,6 +19,7 @@ export function IntroBand({ data, children }: { data: IntroBandData; children?: 
           {tidyHeading(data.title)}
         </Heading>
         {data.excerptHtml && <Prose html={data.excerptHtml} invert className="max-w-3xl text-lg" />}
+        {data.steps && <Steps items={data.steps} dark />}
         {children}
         {data.actions.length > 0 && (
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
