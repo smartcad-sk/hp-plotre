@@ -38,6 +38,49 @@ test("consent can be reopened from the footer", async ({ page }) => {
   await expect(banner.getByRole("checkbox", { name: /Štatistiky/ })).toBeChecked();
 });
 
+test("accept and reject look the same (no nudging)", async ({ page }) => {
+  await page.goto("/");
+  const banner = page.getByRole("dialog", { name: "Súbory cookie" });
+  const accept = await banner.getByRole("button", { name: "Prijať všetko" }).getAttribute("class");
+  const reject = await banner.getByRole("button", { name: "Odmietnuť" }).getAttribute("class");
+  expect(reject).toBe(accept);
+});
+
+test("withdrawing consent deletes Google Analytics and Ads cookies", async ({ page, context, baseURL }) => {
+  await page.goto("/");
+  await page.getByRole("dialog", { name: "Súbory cookie" }).getByRole("button", { name: "Prijať všetko" }).click();
+  // Stand-ins for what GA4 / Google Ads would have set after consent.
+  const url = baseURL ?? "http://localhost:3100";
+  await context.addCookies(
+    ["_ga", "_ga_ABC123", "_gid", "_gcl_au"].map((name) => ({ name, value: "1", url })).concat({ name: "keep_me", value: "1", url }),
+  );
+  await page.getByRole("button", { name: "Nastavenia cookies" }).click();
+  await page.getByRole("dialog", { name: "Súbory cookie" }).getByRole("button", { name: "Odmietnuť" }).click();
+  const names = (await context.cookies()).map((c) => c.name);
+  expect(names).not.toEqual(expect.arrayContaining(["_ga"]));
+  expect(names.filter((n) => /^(_ga|_gid|_gcl_)/.test(n))).toEqual([]);
+  expect(names).toContain("keep_me");
+});
+
+test("consent older than 12 months is asked for again", async ({ page }) => {
+  const thirteenMonthsAgo = Date.now() - 395 * 24 * 60 * 60 * 1000;
+  await page.addInitScript((ts) => {
+    if (!sessionStorage.getItem("seeded")) {
+      localStorage.setItem("hpplotre-consent-v1", JSON.stringify({ analytics: true, marketing: true, ts }));
+      sessionStorage.setItem("seeded", "1");
+    }
+  }, thirteenMonthsAgo);
+  await page.goto("/");
+  await expect(page.getByRole("dialog", { name: "Súbory cookie" })).toBeVisible();
+  // The expired "granted" must not be applied before the visitor answers again.
+  const granted = await page.evaluate(() =>
+    ((window as unknown as { dataLayer: unknown[] }).dataLayer ?? []).some(
+      (e) => Object.prototype.toString.call(e) === "[object Arguments]" && (e as IArguments)[1] === "update",
+    ),
+  );
+  expect(granted).toBe(false);
+});
+
 test("dataLayer receives lead, phone, download and outbound events", async ({ page }) => {
   await page.goto("/hp-designjet-t1700");
   await page.getByRole("dialog", { name: "Súbory cookie" }).getByRole("button", { name: "Odmietnuť" }).click();

@@ -26,7 +26,8 @@ const CONSENT_DEFAULT =
   "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}" +
   "gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});" +
   // Returning visitor: apply the stored choice before anything else is queued, so GTM starts with the right state.
-  "try{var c=JSON.parse(localStorage.getItem('hpplotre-consent-v1')||'null');if(c){var a=c.analytics?'granted':'denied',m=c.marketing?'granted':'denied';" +
+  // Same 12-month expiry as CONSENT_MAX_AGE_MS in ConsentManager.
+  "try{var c=JSON.parse(localStorage.getItem('hpplotre-consent-v1')||'null');if(c&&Date.now()-(c.ts||0)<31536e6){var a=c.analytics?'granted':'denied',m=c.marketing?'granted':'denied';" +
   "gtag('consent','update',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}";
 
 export const viewport: Viewport = {
