@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SectionRenderer } from "@/components/blocks/SectionRenderer";
 import { IntroBand } from "@/components/layout/IntroBand";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { JsonLd, organizationLd } from "@/components/seo/JsonLd";
+import { JsonLd, organizationLd, websiteLd } from "@/components/seo/JsonLd";
 import { getPage } from "@/lib/content";
 import { normalizePage } from "@/lib/normalize";
 import { site } from "@/lib/site";
@@ -25,6 +25,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={organizationLd} />
+      <JsonLd data={websiteLd} />
       <PageHeader title={title} leadHtml={leadHtml} pageType="home" />
       {intro && <IntroBand data={intro} />}
       <SectionRenderer sections={sections} pageTitle="HPplotre.sk" />

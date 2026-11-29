@@ -4,7 +4,7 @@ import { ContactDetails } from "@/components/blocks/ContactDetails";
 import { ContactFormSection } from "@/components/blocks/ContactFormSection";
 import { IntroBand } from "@/components/layout/IntroBand";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { JsonLd, breadcrumbLd, organizationLd } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbLd, contactPageLd, organizationLd } from "@/components/seo/JsonLd";
 import { cardSurface, cardPadding } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
@@ -27,6 +27,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={organizationLd} />
+      <JsonLd data={contactPageLd} />
       <JsonLd data={breadcrumbLd([{ label: "Úvod", href: "/" }, { label: "Kontakt", href: "/kontakt" }])} />
       <PageHeader
         title="Kontakt"
