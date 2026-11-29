@@ -45,6 +45,41 @@ test("sitemap lists every route and robots.txt points to it", async ({ request }
   expect(robots).toContain("Sitemap: https://hpplotre.sk/sitemap.xml");
 });
 
+const jsonLdTypes = async (request: import("@playwright/test").APIRequestContext, route: string) => {
+  const html = await (await request.get(route)).text();
+  return [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));
+};
+
+test("product and service pages carry Product / Service structured data", async ({ request }) => {
+  const product = (await jsonLdTypes(request, "/t850")).find((d) => d["@type"] === "Product");
+  expect(product).toMatchObject({ name: expect.stringContaining("T850"), brand: { name: "HP" } });
+  expect(product.image).toMatch(/^https:\/\/hpplotre\.sk\//);
+
+  const service = (await jsonLdTypes(request, "/smart-sluzby")).find((d) => d["@type"] === "Service");
+  expect(service).toMatchObject({ provider: { name: "smartCAD s.r.o." } });
+});
+
+test("home and contact carry company, website and contact-page data", async ({ request }) => {
+  const home = await jsonLdTypes(request, "/");
+  const org = home.find((d) => d["@type"] === "LocalBusiness");
+  expect(org.taxID).toBe("44743289");
+  expect(org.contactPoint.map((c: { contactType: string }) => c.contactType)).toEqual(["sales", "technical support"]);
+  expect(org.department.address.addressLocality).toBe("Banská Bystrica");
+  expect(home.some((d) => d["@type"] === "WebSite")).toBe(true);
+
+  const contact = await jsonLdTypes(request, "/kontakt");
+  expect(contact.some((d) => d["@type"] === "ContactPage")).toBe(true);
+});
+
+test("llms.txt lists products, services and contact", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("text/plain");
+  const txt = await res.text();
+  expect(txt).toMatch(/^# HPplotre\.sk/);
+  for (const route of ["/t850", "/smart-sluzby", "/kontakt"]) expect(txt).toContain(`(https://hpplotre.sk${route})`);
+});
+
 test("all internal links resolve (no 404s)", async ({ page, request }) => {
   test.setTimeout(180_000);
   const links = new Set<string>();

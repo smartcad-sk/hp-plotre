@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { CtaBand } from "@/components/blocks/CtaBand";
 import { SectionRenderer } from "@/components/blocks/SectionRenderer";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbLd, organizationRef, productLd, serviceLd } from "@/components/seo/JsonLd";
 import { IntroBand } from "@/components/layout/IntroBand";
 import { ProductHero } from "@/components/blocks/ProductHero";
 import { Container } from "@/components/ui/Container";
@@ -27,6 +27,17 @@ import { SITE_URL, site } from "@/lib/site";
 
 const CATEGORY_ROUTES = new Set(["/velkoformatove-tlaciarne", "/skladacky-vykresov", "/latex", "/vyrezavacie-plotre"]);
 const SERVICE_ROUTES = /^\/(smart-sluzby|diagnostika-plotra|stary_za_novy|plotrovanie|bazar-plotrov)/;
+
+/** Pages that describe one service smartCAD provides → schema.org Service. */
+const SERVICES: Record<string, { name: string; serviceType: string }> = {
+  "/smart-sluzby": { name: "Servis a technická podpora HP plotrov", serviceType: "Servis veľkoformátových tlačiarní" },
+  "/diagnostika-plotra": { name: "Diagnostika a servis plotra", serviceType: "Diagnostika a oprava plotrov" },
+  "/stary_za_novy": { name: "Výmena starého plotra za nový", serviceType: "Výkup a ekologická likvidácia plotrov" },
+  "/plotrovanie": { name: "Planografia – tlač výkresov", serviceType: "Veľkoformátová tlač výkresov" },
+};
+
+const productCategory = (route: string) =>
+  /scanner/.test(route) ? "Veľkoformátové skenery" : "Veľkoformátové tlačiarne (plotre)";
 
 function pageTypeFor(route: string): PageType {
   if (isProductRoute(route)) return "product";
@@ -116,7 +127,7 @@ async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) 
             dateModified: post.modified,
             image: post.thumbnail ? `${SITE_URL}${post.thumbnail.src}` : undefined,
             author: { "@type": "Organization", name: site.company },
-            publisher: { "@id": `${SITE_URL}/#organization` },
+            publisher: organizationRef,
             mainEntityOfPage: `${SITE_URL}${route}`,
           }}
         />
@@ -152,10 +163,23 @@ async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) 
   const { title, leadHtml, intro, hero, sections } = normalizePage(page);
   const crumbs = breadcrumbFor(route);
   const product = isProductRoute(route);
+  const service = SERVICES[route];
 
   return (
     <>
       <JsonLd data={breadcrumbLd([...crumbs, { label: displayTitle(page), href: route }])} />
+      {product && (
+        <JsonLd
+          data={productLd({
+            name: title,
+            description: pageDescription(page),
+            route,
+            image: (hero?.image ?? pageImage(page))?.src,
+            category: productCategory(route),
+          })}
+        />
+      )}
+      {service && <JsonLd data={serviceLd({ ...service, description: pageDescription(page), route })} />}
       <PageHeader title={title} leadHtml={leadHtml} crumbs={crumbs} pageType={pageTypeFor(route)} />
       {intro && <IntroBand data={intro} />}
       {hero && <ProductHero data={hero} pageTitle={title} />}

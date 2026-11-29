@@ -10,6 +10,8 @@ export const site = {
     "Autorizovaný predaj a servis HP DesignJet plotrov, skenerov a skladačiek výkresov. Viac ako 20 rokov skúseností – dovoz, montáž, inštalácia, zaškolenie a záručný aj pozáručný servis.",
   locale: "sk_SK",
   address: { street: "Čajakova 19", zip: "811 05", city: "Bratislava", country: "SK" },
+  /** Branch office (print & folding service); listed on the contact page. */
+  branch: { street: "Zvolenská cesta 14", zip: "974 03", city: "Banská Bystrica", country: "SK" },
   ico: "44 743 289",
   dic: "SK2022818457",
   registry: "Zapísaná v OR Bratislava 1, odd. Sro., vložka č. 58126/B",
