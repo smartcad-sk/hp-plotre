@@ -129,7 +129,7 @@ async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) 
                 width={post.thumbnail.width ?? 900}
                 height={post.thumbnail.height ?? 488}
                 sizes="(min-width: 768px) 736px, 100vw"
-                priority
+                preload
                 className="h-auto w-full rounded-(--radius-card)"
               />
             )}
@@ -154,7 +154,7 @@ async function ContentPage({ params }: Pick<PageProps<"/[...slug]">, "params">) 
       <PageHeader title={title} leadHtml={leadHtml} crumbs={crumbs} pageType={pageTypeFor(route)} />
       {intro && <IntroBand data={intro} />}
       {hero && <ProductHero data={hero} pageTitle={title} />}
-      <SectionRenderer sections={sections} pageTitle={title} />
+      <SectionRenderer sections={sections} pageTitle={title} preloadFirst={!hero?.image} />
       {route !== "/kontakt" && (
         <CtaBand
           title={product ? `Máte záujem o ${title}?` : undefined}

@@ -18,6 +18,8 @@ type CardProps = {
   footer?: React.ReactNode;
   headingLevel?: 2 | 3 | 4;
   className?: string;
+  /** Preload the image – only for the card that is the page's largest picture (first blog card). */
+  preload?: boolean;
 };
 
 /**
@@ -34,6 +36,7 @@ export function Card({
   footer,
   headingLevel = 3,
   className,
+  preload = false,
 }: CardProps) {
   return (
     <article
@@ -51,6 +54,7 @@ export function Card({
             alt={image.alt}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            preload={preload}
             className={cn(imageFit === "contain" ? "object-contain p-2" : "object-cover")}
           />
         </div>

@@ -37,7 +37,7 @@ export default function ContactPage() {
       <IntroBand data={{ title: "Sme HP DesignJet Specialist a HP Technical Production Specialist", actions: [] }} />
 
       <Section tone="brand-dark" className="relative isolate overflow-hidden" aria-label="O nás">
-        <Image src="/media/2017/03/portfolio.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/media/2017/03/portfolio.jpg" alt="" fill sizes="100vw" preload className="-z-20 object-cover" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-950/80" />
         <Container className="max-w-3xl space-y-4 text-lg text-white">
           <p>Vyše 20 rokov sa špecializujeme na dodávku a montáž veľkoformátových tlačiarní HP pre CAD a grafické systémy.</p>

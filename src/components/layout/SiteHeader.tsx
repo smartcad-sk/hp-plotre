@@ -34,7 +34,9 @@ export function SiteHeader() {
             width={480}
             height={75}
             sizes="240px"
-            priority
+            // Above the fold but never the LCP: load right away, without competing with the page's main picture.
+            loading="eager"
+            fetchPriority="low"
             className="h-7 w-auto sm:h-8 lg:h-8 xl:h-9"
           />
         </Link>

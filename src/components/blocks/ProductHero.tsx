@@ -56,7 +56,7 @@ export function ProductHero({ data, pageTitle }: { data: Data; pageTitle: string
             width={data.image.width ?? 800}
             height={data.image.height ?? 600}
             sizes="(min-width: 768px) 40vw, 100vw"
-            priority
+            preload
             className="mx-auto h-auto max-h-96 w-full object-contain"
             style={{ maxWidth: data.image.width ? `min(100%, ${data.image.width}px)` : undefined }}
           />
