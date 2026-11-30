@@ -42,7 +42,34 @@ Videá bez ID ostanú dočasne na starom hostingu, takže sa dajú dodať aj pos
 | 15 | [4.-Ekologia-HP-vs-Epson-video-.mp4](https://hpplotre.sk/wp-content/uploads/2025/04/4.-Ekologia-HP-vs-Epson-video-.mp4) | 2 MB | blog /hp-dj-t850-v-porovnani-s-epson-t5405 | HP T850 vs. Epson T5405 – 4. Ekológia |
 | 16 | [vymena-displeja-FINAL.mp4](https://hpplotre.sk/wp-content/uploads/2022/10/vymena-displeja-FINAL.mp4) | 11 MB | blog /diagnostika_plotra | Výmena displeja plotra HP – návod |
 
+## Rýchly postup cez YouTube Studio (hromadné nahratie)
+
+Videá sú už stiahnuté v priečinku projektu `videa-youtube\` (nie je v gite) a ich názvy súborov
+sú zároveň navrhnuté názvy na YouTube, napr. `08 Planografia – tlač a kompletizácia výkresov.mp4`.
+
+1. [YouTube Studio](https://studio.youtube.com) → **Vytvoriť → Nahrať videá** → presuňte naraz
+   všetky súbory z `videa-youtube\` (naraz ide max. 15, zvyšné 1 nahrajte potom).
+2. Pri každom videu: odstráňte z názvu úvodné číslo, **Nie, nie je určené pre deti**,
+   viditeľnosť **Nezaradené** (alebo Verejné), uložte.
+3. Do súboru `videa-youtube\odkazy.txt` zapíšte riadok pre každé video – číslo zo začiatku
+   názvu súboru a odkaz:
+
+   ```
+   1 https://youtu.be/xxxxxxxxxxx
+   8 https://youtu.be/yyyyyyyyyyy
+   ```
+
+   (Pri HP videách 1, 6, 7 môže byť odkaz aj na oficiálne video HP.)
+
+> Nahrávanie cez YouTube API sme zámerne nepoužili: videá z neoverenej aplikácie YouTube
+> uzamkne ako súkromné (nedajú sa vložiť na web) a limit je ~6 videí denne.
+
 ## Pre vývojára
 
-ID vložte do `scripts/youtube-videos.mjs` (`VIDEO_YOUTUBE`) a spustite `npm run apply:videos`.
-Prepne video sekcie aj videá v texte na YouTube prehrávač; nevyplnené ostanú na starom hostingu.
+```
+node scripts/videos-for-youtube.mjs ids videa-youtube/odkazy.txt
+```
+
+Zapíše ID do `scripts/youtube-videos.mjs` (`VIDEO_YOUTUBE`) a prepne video sekcie aj videá v texte
+na YouTube prehrávač (ako `npm run apply:videos`); nevyplnené ostanú na starom hostingu.
+`node scripts/videos-for-youtube.mjs download` stiahne videá znova do `videa-youtube\`.

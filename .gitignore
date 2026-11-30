@@ -56,3 +56,6 @@ next-env.d.ts
 
 # Private local files (GTM container exports, credentials-free configs) – never committed
 /private/
+
+# videos downloaded for the YouTube upload (scripts/videos-for-youtube.mjs)
+/videa-youtube
