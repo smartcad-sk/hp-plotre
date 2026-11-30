@@ -320,8 +320,22 @@ const HREF_FIXES = { "/bazar": "/bazar-plotrov" };
  * The roll-paper category was renamed plotroverole → plotrove-role; sort/paging parameters
  * from old listing URLs are dropped.
  */
+const ESHOP = "https://kancelaria.smartcad.sk";
+/** Dead product URLs → current Shoptet pages (looked up in the shop, 2026-11). */
+const ESHOP_MOVED = [
+  [/https:\/\/kancelaria\.smartcad\.sk\/hp711printheadreplacementkit-sk\b/g, `${ESHOP}/hp-711-tlacova-hlava/`],
+  [/https:\/\/kancelaria\.smartcad\.sk\/pr80g\/?/g, `${ESHOP}/plotrove-role/`],
+  // T730 is no longer sold – its successors are in the technical printers category.
+  [/https:\/\/kancelaria\.smartcad\.sk\/t730\b/g, `${ESHOP}/technicke-tlaciarne/`],
+  // The shop sells no scanners – ask for an offer instead.
+  [/https:\/\/kancelaria\.smartcad\.sk\/(?:hp-dh-pro-2-42-in-scanner|velkoformatove-scannery\/?)/g, "/kontakt"],
+];
+
 function fixLinks(v) {
-  return v.replace(/https:\/\/kancelaria\.smartcad\.sk\/plotroverole\/[^"\s]*/g, "https://kancelaria.smartcad.sk/plotrove-role/");
+  for (const [re, to] of ESHOP_MOVED) v = v.replace(re, to);
+  return v
+    .replace(/Chcem prejsť do e-shopu a objednať skener\s*/g, "Mám záujem o skener – pošlite mi cenovú ponuku")
+    .replace(/https:\/\/kancelaria\.smartcad\.sk\/plotroverole\/[^"\s]*/g, "https://kancelaria.smartcad.sk/plotrove-role/");
 }
 
 function forEachString(node, fn, key = "") {
