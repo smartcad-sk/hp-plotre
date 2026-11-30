@@ -307,7 +307,7 @@
         "columns": [
           {
             "span": 3,
-            "html": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2023/10/T950MFP_specifikacia.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
+            "html": "<p><a href=\"/media/2023/10/T950MFP_specifikacia.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
             "bg": "#000000"
           }
         ]
@@ -556,7 +556,7 @@
         "columns": [
           {
             "span": 3,
-            "html": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2023/10/T950_specifikacia.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
+            "html": "<p><a href=\"/media/2023/10/T950_specifikacia.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
             "bg": "#000000"
           },
           {
@@ -781,7 +781,7 @@
         "columns": [
           {
             "span": 3,
-            "html": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2023/10/36%E2%80%B3-HP-DesignJet-T850-MFP.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
+            "html": "<p><a href=\"/media/2023/10/36--HP-DesignJet-T850-MFP.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
             "bg": "#000000"
           }
         ]
@@ -965,7 +965,7 @@
         "columns": [
           {
             "span": 3,
-            "html": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2023/10/36%E2%80%B3-HP-DesignJet-T850-2Y9H0A.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
+            "html": "<p><a href=\"/media/2023/10/36--HP-DesignJet-T850-2Y9H0A.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
             "bg": "#000000"
           },
           {
@@ -1141,7 +1141,7 @@
         "columns": [
           {
             "span": 3,
-            "html": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2023/10/XL3800_Technicka-specifikacia.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
+            "html": "<p><a href=\"/media/2023/10/XL3800_Technicka-specifikacia.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
             "bg": "#000000"
           }
         ]
@@ -1319,7 +1319,7 @@
         "slides": [
           {
             "excerpt": "<p><strong><strong>Technická špecifikácia HP HD Pro 2 42-in</strong></strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/technicka-spec-HP-HD-Pro-42-in.pdf"
+            "link": "/media/2022/03/technicka-spec-HP-HD-Pro-42-in.pdf"
           }
         ]
       },
@@ -1421,7 +1421,7 @@
         "slides": [
           {
             "excerpt": "<p><strong>Technická špecifikácia HP SD Pro 44-in</strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/01/technicka-spec-HP-SD-Pro-44-in.pdf"
+            "link": "/media/2022/01/technicka-spec-HP-SD-Pro-44-in.pdf"
           }
         ]
       },
@@ -1523,7 +1523,7 @@
         "id": "layers-widget-slide-169",
         "slides": [
           {
-            "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2022/01/HP-DesignJet-Z9-Pro-64-in-Printer-.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>technická špecifikácia HP DesignJet Z9+ Pro 64-in</strong></a><strong>&nbsp;na stiahnutie</strong></p>"
+            "excerpt": "<p><a href=\"/media/2022/01/HP-DesignJet-Z9-Pro-64-in-Printer-.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>technická špecifikácia HP DesignJet Z9+ Pro 64-in</strong></a><strong>&nbsp;na stiahnutie</strong></p>"
           }
         ]
       },
@@ -1595,7 +1595,7 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
             "html": "<ul><li>420mm až 1626mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 500 g/m² – na objednávku</li></ul>"
           }
@@ -1653,7 +1653,7 @@
         "id": "layers-widget-slide-166",
         "slides": [
           {
-            "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2021/12/tech.-spec.-HP-DJ-Z6-Pro-64-in.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>technická špecifikácia HP DesignJet Z6 Pro 64-in</strong></a><strong>&nbsp;na stiahnutie</strong></p>"
+            "excerpt": "<p><a href=\"/media/2021/12/tech.-spec.-HP-DJ-Z6-Pro-64-in.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>technická špecifikácia HP DesignJet Z6 Pro 64-in</strong></a><strong>&nbsp;na stiahnutie</strong></p>"
           }
         ]
       },
@@ -1726,7 +1726,7 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
             "html": "<ul><li>420mm až 1626mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 500 g/m² – na objednávku</li></ul>"
           }
@@ -1778,7 +1778,7 @@
         "columns": [
           {
             "span": 3,
-            "html": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2021/06/SKLADACKA-tech.spec_.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
+            "html": "<p><a href=\"/media/2021/06/SKLADACKA-tech.spec_.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>",
             "bg": "#000000"
           }
         ]
@@ -2260,7 +2260,7 @@
         "slides": [
           {
             "excerpt": "<p>Technická špecifikácia HP DesignJet Z6810</p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2021/05/technicka-specifikacia-Z6810.pdf"
+            "link": "/media/2021/05/technicka-specifikacia-Z6810.pdf"
           }
         ]
       },
@@ -2328,13 +2328,13 @@
               "alt": "",
               "width": 300,
               "height": 217,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             }
           },
           {
             "span": 6,
             "title": "Plotrové rolky 80gr / 90gr",
-            "html": "<ul><li>297 mm až 1067 mm</li><li>technická tlač: 80 g/m² – 90 g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a></p>"
+            "html": "<ul><li>297 mm až 1067 mm</li><li>technická tlač: 80 g/m² – 90 g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a></p>"
           }
         ]
       },
@@ -2391,7 +2391,7 @@
         "slides": [
           {
             "excerpt": "<p>Technická špecifikácia HP DesignJet Z6610 60-in</p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-Z6610-Printer.pdf"
+            "link": "/media/2022/03/HP-Designjet-Z6610-Printer.pdf"
           }
         ]
       },
@@ -2477,13 +2477,13 @@
               "alt": "",
               "width": 300,
               "height": 217,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             }
           },
           {
             "span": 6,
             "title": "Plotrové rolky 80gr / 90gr",
-            "html": "<ul><li>297 mm až 1067 mm</li><li>technická tlač: 80 g/m² – 90 g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a></p>"
+            "html": "<ul><li>297 mm až 1067 mm</li><li>technická tlač: 80 g/m² – 90 g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a></p>"
           }
         ]
       },
@@ -2540,7 +2540,7 @@
         "slides": [
           {
             "excerpt": "<p><strong><strong><strong>Technická špecifikácia HP DesignJet T940 Printer Series </strong></strong></strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-T940.pdf"
+            "link": "/media/2022/03/HP-Designjet-T940.pdf"
           }
         ]
       },
@@ -2605,9 +2605,9 @@
               "alt": "",
               "width": 700,
               "height": 700,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a></p>"
+            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a></p>"
           }
         ]
       },
@@ -2719,7 +2719,7 @@
         "id": "layers-widget-slide-142",
         "slides": [
           {
-            "excerpt": "<a href=\"https://hpplotre.sk/wp-content/uploads/2022/03/HP-DesignJet-T600-Printer-Series.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Technická špecifikácia HP DesignJet T600 Printer Series&nbsp;</a>"
+            "excerpt": "<a href=\"/media/2022/03/HP-DesignJet-T600-Printer-Series.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Technická špecifikácia HP DesignJet T600 Printer Series&nbsp;</a>"
           }
         ]
       },
@@ -2836,9 +2836,9 @@
               "alt": "",
               "width": 2560,
               "height": 1396,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li><a href=\"https://kancelaria.smartcad.sk/pr80g/\" target=\"_blank\" rel=\"noopener noreferrer\">297mm až 914mm&nbsp;</a></li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Objednať v e-shope</a></p>"
+            "html": "<ul><li><a href=\"https://kancelaria.smartcad.sk/pr80g/\" target=\"_blank\" rel=\"noopener noreferrer\">297mm až 914mm&nbsp;</a></li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Objednať v e-shope</a></p>"
           }
         ]
       },
@@ -3042,7 +3042,7 @@
         "id": "layers-widget-slide-136",
         "slides": [
           {
-            "excerpt": "<a href=\"https://hpplotre.sk/wp-content/uploads/2022/03/HP-DesignJet-Sudio-Printer.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Technická špecifikácia HP DesignJet Studio Printer&nbsp;</a>"
+            "excerpt": "<a href=\"/media/2022/03/HP-DesignJet-Sudio-Printer.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Technická špecifikácia HP DesignJet Studio Printer&nbsp;</a>"
           }
         ]
       },
@@ -3139,9 +3139,9 @@
               "alt": "",
               "width": 2560,
               "height": 1396,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li><a href=\"https://kancelaria.smartcad.sk/pr80g/\" target=\"_blank\" rel=\"noopener noreferrer\">297mm až 914mm&nbsp;</a></li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Objednať v e-shope</a></p>"
+            "html": "<ul><li><a href=\"https://kancelaria.smartcad.sk/pr80g/\" target=\"_blank\" rel=\"noopener noreferrer\">297mm až 914mm&nbsp;</a></li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\">&nbsp;Objednať v e-shope</a></p>"
           }
         ]
       },
@@ -3300,7 +3300,7 @@
         "id": "layers-widget-slide-123",
         "slides": [
           {
-            "excerpt": "<p><strong><a href=\"https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-XL-3600-Multi-Printer.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"> Technická špecifikácia HP DesignJet XL 3600 Multifunction Printer series </a></strong></p>"
+            "excerpt": "<p><strong><a href=\"/media/2022/03/HP-Designjet-XL-3600-Multi-Printer.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"> Technická špecifikácia HP DesignJet XL 3600 Multifunction Printer series </a></strong></p>"
           }
         ]
       },
@@ -3373,9 +3373,9 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
+            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
           }
         ]
       },
@@ -3432,7 +3432,7 @@
         "slides": [
           {
             "excerpt": "<p><strong>Technická špecifikácia HP DesignJet T2600 MFP</strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-T2600-Multifunction-Printer.pdf"
+            "link": "/media/2022/03/HP-Designjet-T2600-Multifunction-Printer.pdf"
           }
         ]
       },
@@ -3518,9 +3518,9 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
+            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
           }
         ]
       },
@@ -3576,7 +3576,7 @@
         "id": "layers-widget-slide-117",
         "slides": [
           {
-            "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2019/07/HP-DJ-T1600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia HP designJet T1600</strong></a></p>"
+            "excerpt": "<p><a href=\"/media/2019/07/HP-DJ-T1600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia HP designJet T1600</strong></a></p>"
           }
         ]
       },
@@ -3646,9 +3646,9 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
+            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
           }
         ]
       },
@@ -3704,7 +3704,7 @@
         "id": "layers-widget-slide-114",
         "slides": [
           {
-            "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2019/07/HP-DJ-T500-technicka-spec..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>technická špecifikácia HP DesignJet T500 Printer series</strong></a><strong>na stiahnutie</strong></p>"
+            "excerpt": "<p><a href=\"/media/2019/07/HP-DJ-T500-technicka-spec..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>technická špecifikácia HP DesignJet T500 Printer series</strong></a><strong>na stiahnutie</strong></p>"
           }
         ]
       },
@@ -3754,7 +3754,7 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
             "html": "<ul><li>297mm až 610mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul>"
           }
@@ -3812,7 +3812,7 @@
         "id": "layers-widget-slide-111",
         "slides": [
           {
-            "excerpt": "<p><strong><a href=\"https://hpplotre.sk/wp-content/uploads/2019/07/HP-DJ-T100-technicka-spec..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">technická špecifikácia HP DesignJet T100 Printer series</a></strong><strong>&nbsp;na stiahnutie</strong></p>"
+            "excerpt": "<p><strong><a href=\"/media/2019/07/HP-DJ-T100-technicka-spec..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">technická špecifikácia HP DesignJet T100 Printer series</a></strong><strong>&nbsp;na stiahnutie</strong></p>"
           }
         ]
       },
@@ -3862,7 +3862,7 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
             "html": "<ul><li>297mm až 610mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul>"
           }
@@ -3921,7 +3921,7 @@
         "slides": [
           {
             "excerpt": "<p>Technická špecifikácia HP DesignJet Z9+ PostScript</p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2018/10/tech.spec_.-Z9.pdf"
+            "link": "/media/2018/10/tech.spec_.-Z9.pdf"
           }
         ]
       },
@@ -4036,7 +4036,7 @@
           {
             "span": 6,
             "title": "Plotrové rolky",
-            "html": "<ul><li>297mm až 1118mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a>&nbsp;</p>"
+            "html": "<ul><li>297mm až 1118mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a>&nbsp;</p>"
           }
         ]
       },
@@ -4093,7 +4093,7 @@
         "slides": [
           {
             "excerpt": "<p>Technická špecifikácia HP DesignJet Z6 PostScript</p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2018/10/tech.spec_.-Z6-1.pdf"
+            "link": "/media/2018/10/tech.spec_.-Z6-1.pdf"
           }
         ]
       },
@@ -4210,7 +4210,7 @@
           {
             "span": 6,
             "title": "Plotrové rolky",
-            "html": "<ul><li>297mm až 1118mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a>&nbsp;</p>"
+            "html": "<ul><li>297mm až 1118mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 500 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong></a>&nbsp;</p>"
           }
         ]
       },
@@ -4267,7 +4267,7 @@
         "slides": [
           {
             "excerpt": "<p><strong>Technická špecifikácia HP DesignJet T1700</strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-T1700-Printer.pdf"
+            "link": "/media/2022/03/HP-Designjet-T1700-Printer.pdf"
           }
         ]
       },
@@ -4397,9 +4397,9 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 1118mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
+            "html": "<ul><li>297mm až 1118mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 328 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
           }
         ]
       },
@@ -4483,7 +4483,7 @@
               "width": 704,
               "height": 600
             },
-            "html": "<p><strong>2 300 € bez DPH</strong></p><ul><li>rýchlosť tlače – 180 A1/hod</li><li>max. šírka média pre tlač a skenovanie – 914 mm</li><li>dva automatické podávače kotúčov s vkladaním spredu, inteligentné prepínanie kotúčov</li><li>6 farebných zásobníkov</li><li>1x univerzálna tlačová hlava</li></ul><p><a href=\"https://hpplotre.sk/wp-content/uploads/2019/07/HP-DJ-T1600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>"
+            "html": "<p><strong>2 300 € bez DPH</strong></p><ul><li>rýchlosť tlače – 180 A1/hod</li><li>max. šírka média pre tlač a skenovanie – 914 mm</li><li>dva automatické podávače kotúčov s vkladaním spredu, inteligentné prepínanie kotúčov</li><li>6 farebných zásobníkov</li><li>1x univerzálna tlačová hlava</li></ul><p><a href=\"/media/2019/07/HP-DJ-T1600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>"
           },
           {
             "span": 6,
@@ -4494,7 +4494,7 @@
               "width": 450,
               "height": 334
             },
-            "html": "<p><strong>Cena na vyžiadanie</strong></p><ul><li>rýchlosť tlače – 120 A1/hod</li><li>max. šírka média pre tlač a skenovanie – 914 mm</li><li>dva automatické podávače kotúčov s vkladaním spredu, inteligentné prepínanie kotúčov</li><li>podávač hárkov</li><li>výstup: integrovaný výstupný stohovač (od A4 do A0, s kapacitou až 100 formátu A1), priehradka na médiá, automatická rezačka</li><li>skener: priama dráha skenovania papiera pre listové a kartónové originály</li></ul><p><strong><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-T3500-Production..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Technická špecifikácia</a></strong></p>"
+            "html": "<p><strong>Cena na vyžiadanie</strong></p><ul><li>rýchlosť tlače – 120 A1/hod</li><li>max. šírka média pre tlač a skenovanie – 914 mm</li><li>dva automatické podávače kotúčov s vkladaním spredu, inteligentné prepínanie kotúčov</li><li>podávač hárkov</li><li>výstup: integrovaný výstupný stohovač (od A4 do A0, s kapacitou až 100 formátu A1), priehradka na médiá, automatická rezačka</li><li>skener: priama dráha skenovania papiera pre listové a kartónové originály</li></ul><p><strong><a href=\"/media/2016/08/HP-Designjet-T3500-Production..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Technická špecifikácia</a></strong></p>"
           },
           {
             "span": 6,
@@ -4505,7 +4505,7 @@
               "width": 1336,
               "height": 1246
             },
-            "html": "<p><strong>Cena na vyžiadanie</strong></p><ul><li>rýchlosť tlače – 180 A1/hod</li><li>max. šírka média pre tlač a skenovanie – 914 mm</li><li>dva automatické podávače kotúčov s vkladaním spredu, inteligentné prepínanie kotúčov</li><li>podávač hárkov</li><li>výstup: integrovaný výstupný stohovač (od A4 do A0, s kapacitou až 100 formátu A1), priehradka na médiá, automatická rezačka</li><li>skener: priama dráha skenovania papiera pre listové a kartónové originály</li></ul><p><a href=\"https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-XL-3600-Multi-Printer.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>"
+            "html": "<p><strong>Cena na vyžiadanie</strong></p><ul><li>rýchlosť tlače – 180 A1/hod</li><li>max. šírka média pre tlač a skenovanie – 914 mm</li><li>dva automatické podávače kotúčov s vkladaním spredu, inteligentné prepínanie kotúčov</li><li>podávač hárkov</li><li>výstup: integrovaný výstupný stohovač (od A4 do A0, s kapacitou až 100 formátu A1), priehradka na médiá, automatická rezačka</li><li>skener: priama dráha skenovania papiera pre listové a kartónové originály</li></ul><p><a href=\"/media/2022/03/HP-Designjet-XL-3600-Multi-Printer.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Technická špecifikácia</strong></a></p>"
           }
         ]
       },
@@ -4562,7 +4562,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-65",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2017/06/HP-Designjet-T1300-PostScript-ePrinter.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>&nbsp;stiahnúť technickú špecifikáciu</strong>\n</a></p>",
+        "excerpt": "<p><a href=\"/media/2017/06/HP-Designjet-T1300-PostScript-ePrinter.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>&nbsp;stiahnúť technickú špecifikáciu</strong>\n</a></p>",
         "columns": []
       },
       {
@@ -4937,7 +4937,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-60",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/10/HP-Designjet-Z5600-Photo-s-logom.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/10/HP-Designjet-Z5600-Photo-s-logom.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5016,7 +5016,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-58",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/10/Z2600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/10/Z2600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5199,7 +5199,7 @@
               "alt": "",
               "width": 84,
               "height": 79,
-              "href": "/bazar"
+              "href": "/bazar-plotrov"
             },
             "html": "<p>Plotre nielen opravujeme, ale dávame šancu aj starým. Zrepasované a plne funkčné Vám ich ponúkame aj so zárukou. </p>",
             "bg": "#d3d3d3"
@@ -5335,7 +5335,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-34",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/09/Z6800.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/09/Z6800.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5470,7 +5470,7 @@
               "height": 340
             },
             "title": "HP DesignJet Z6600 Production Printer (F2S71A)",
-            "excerpt": "<p>60-palcov (1524m), 6-atramentov</p><p>Z6600 je najrýchlejšou výrobnou tlačiarňou pre grafickú oblasť. Je určená pre malých a stredne veľkých poskytovateľov ktorý požadujú výkonnosť, vysokú kvalitu tlače a jednoduchú obsluhu.</p><p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/10/Z6600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong></a></p>"
+            "excerpt": "<p>60-palcov (1524m), 6-atramentov</p><p>Z6600 je najrýchlejšou výrobnou tlačiarňou pre grafickú oblasť. Je určená pre malých a stredne veľkých poskytovateľov ktorý požadujú výkonnosť, vysokú kvalitu tlače a jednoduchú obsluhu.</p><p><a href=\"/media/2016/10/Z6600.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong></a></p>"
           }
         ]
       },
@@ -5548,7 +5548,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-28",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/09/HP-Designjet-Z5400..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/09/HP-Designjet-Z5400..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5598,7 +5598,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-54",
-        "excerpt": "<p><strong><a href=\"https://hpplotre.sk/wp-content/uploads/2016/10/T795.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a>&nbsp;</strong></p>",
+        "excerpt": "<p><strong><a href=\"/media/2016/10/T795.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a>&nbsp;</strong></p>",
         "columns": []
       },
       {
@@ -5675,7 +5675,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-26",
-        "excerpt": "<p><strong><a href=\"https://hpplotre.sk/wp-content/uploads/2016/09/HP-Designjet-T790-ePrinter.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a>&nbsp;</strong></p>",
+        "excerpt": "<p><strong><a href=\"/media/2016/09/HP-Designjet-T790-ePrinter.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a>&nbsp;</strong></p>",
         "columns": []
       },
       {
@@ -5725,7 +5725,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-23",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-Z6200-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-Designjet-Z6200-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5775,7 +5775,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-22",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-Z5200-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-Designjet-Z5200-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5825,7 +5825,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-21",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-Z3200-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-Designjet-Z3200-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5875,7 +5875,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-20",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-Z2100-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-Designjet-Z2100-Photo..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5925,7 +5925,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-19",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-T3500-Production..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-Designjet-T3500-Production..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -5975,7 +5975,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-18",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-T2530-multi..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-Designjet-T2530-multi..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -6025,7 +6025,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-17",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-DesignJet-T7200-Production-Printer..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/08/HP-DesignJet-T7200-Production-Printer..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -6075,7 +6075,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-16",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2016/10/HP-Designjet-T1530-Printer..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>\n</a></p>",
+        "excerpt": "<p><a href=\"/media/2016/10/HP-Designjet-T1530-Printer..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stiahnúť technickú špecifikáciu</strong>\n</a></p>",
         "columns": []
       },
       {
@@ -6125,7 +6125,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-15",
-        "excerpt": "<p><strong>&nbsp;<a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-T930-ePrinter..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a></strong>\n</p>",
+        "excerpt": "<p><strong>&nbsp;<a href=\"/media/2016/08/HP-Designjet-T930-ePrinter..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a></strong>\n</p>",
         "columns": []
       },
       {
@@ -6178,7 +6178,7 @@
         "slides": [
           {
             "excerpt": "<p><strong><strong><strong><strong><strong>Technická špecifikácia HP DesignJet T830 24 “ </strong></strong></strong></strong></strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-T830-24-in-multi.-Printer.pdf"
+            "link": "/media/2022/03/HP-Designjet-T830-24-in-multi.-Printer.pdf"
           }
         ]
       },
@@ -6188,7 +6188,7 @@
         "slides": [
           {
             "excerpt": "<p><strong><strong><strong><strong>Technická špecifikácia HP DesignJet T830 36 “ </strong></strong></strong></strong></p>",
-            "link": "https://hpplotre.sk/wp-content/uploads/2022/03/HP-Designjet-T830-36-in-multi.-Printer.pdf"
+            "link": "/media/2022/03/HP-Designjet-T830-36-in-multi.-Printer.pdf"
           }
         ]
       },
@@ -6317,9 +6317,9 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 914mm</li><li>technická tlač 80g/m² – 90g/m²</li><li>až do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-vp-page=2&amp;productList-sortBy%5Bprice_base%5D=asc&amp;do=productList-vp-change\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
+            "html": "<ul><li>297mm až 914mm</li><li>technická tlač 80g/m² – 90g/m²</li><li>až do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
           }
         ]
       },
@@ -6376,7 +6376,7 @@
         "columns": [
           {
             "span": 6,
-            "html": "<p><strong>&nbsp;<a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-T730-Printer..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a></strong>\n</p>"
+            "html": "<p><strong>&nbsp;<a href=\"/media/2016/08/HP-Designjet-T730-Printer..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a></strong>\n</p>"
           }
         ]
       },
@@ -6446,9 +6446,9 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
-            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
+            "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul><p><a href=\"https://kancelaria.smartcad.sk/plotrove-role/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Objednať v e-shope</strong>&nbsp;</a></p>"
           }
         ]
       },
@@ -6512,7 +6512,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-12",
-        "excerpt": "<p><a href=\"https://hpplotre.sk/wp-content/uploads/2017/03/HP-Designjet-T520-ePrinter..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>&nbsp;stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
+        "excerpt": "<p><a href=\"/media/2017/03/HP-Designjet-T520-ePrinter..pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>&nbsp;stiahnúť technickú špecifikáciu</strong>&nbsp;</a></p>",
         "columns": []
       },
       {
@@ -6574,7 +6574,7 @@
               "alt": "",
               "width": 300,
               "height": 210,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
             "html": "<ul><li>297mm až 914mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul>"
           }
@@ -6611,7 +6611,7 @@
       {
         "type": "content",
         "id": "layers-widget-column-25",
-        "excerpt": "<p><strong>&nbsp;<a href=\"https://hpplotre.sk/wp-content/uploads/2016/08/HP-Designjet-T120-ePrinter..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a></strong>\n</p>",
+        "excerpt": "<p><strong>&nbsp;<a href=\"/media/2016/08/HP-Designjet-T120-ePrinter..pdf\" target=\"_blank\" rel=\"noopener noreferrer\">stiahnúť technickú špecifikáciu</a></strong>\n</p>",
         "columns": []
       },
       {
@@ -6673,7 +6673,7 @@
               "alt": "",
               "width": 695,
               "height": 503,
-              "href": "https://kancelaria.smartcad.sk/plotroverole/?productList-sortBy%5Bprice_base%5D=asc"
+              "href": "https://kancelaria.smartcad.sk/plotrove-role/"
             },
             "html": "<ul><li>297mm až 610mm</li><li>technická tlač: 80 g/m² – 90g/m²</li><li>do 280 g/m² – na objednávku</li></ul>"
           }

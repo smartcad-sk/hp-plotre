@@ -311,6 +311,18 @@ function bazaar(page) {
   }
 }
 
+/** Whole href values that point at a redirect – link the final page directly. */
+const HREF_FIXES = { "/bazar": "/bazar-plotrov" };
+
+/**
+ * Dead e-shop links (404 on kancelaria.smartcad.sk, found by a site-wide link check).
+ * The roll-paper category was renamed plotroverole → plotrove-role; sort/paging parameters
+ * from old listing URLs are dropped.
+ */
+function fixLinks(v) {
+  return v.replace(/https:\/\/kancelaria\.smartcad\.sk\/plotroverole\/[^"\s]*/g, "https://kancelaria.smartcad.sk/plotrove-role/");
+}
+
 function forEachString(node, fn, key = "") {
   if (Array.isArray(node)) node.forEach((n, i) => (typeof n === "string" ? (node[i] = fn(n, key)) : forEachString(n, fn, key)));
   else if (node && typeof node === "object")
@@ -324,6 +336,7 @@ export function applyCopyEdits(pages, posts) {
   const all = [...pages, ...posts];
   const missed = [];
   for (const item of all) forEachString(item, (v, k) => (k === "html" || k === "excerpt" ? systematic(v) : v));
+  for (const item of all) forEachString(item, (v, k) => (k === "href" && v in HREF_FIXES ? HREF_FIXES[v] : fixLinks(v)));
 
   for (const r of REWRITES) {
     const item = all.find((p) => p.route === r.route);

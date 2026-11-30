@@ -2,8 +2,9 @@
 /**
  * One-off content importer: crawls the live WordPress site (hpplotre.sk, Layers theme)
  * and converts every page/post into structured, sanitized JSON in src/content/.
- * Images are downloaded into public/media/ so the Next.js site is self-contained.
- * PDFs and videos stay linked to the original host (large binaries).
+ * Images and PDFs are downloaded into public/media/ so the site keeps working once
+ * hpplotre.sk points to the new host. Videos (MP4, up to ~60 MB each) are too large for the
+ * repository and stay linked to the original host until they get their own hosting.
  *
  * Usage: node scripts/import-content.mjs
  */
@@ -39,6 +40,8 @@ async function getHtml(url) {
 }
 
 const IMG_EXT = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
+/** Downloaded like images (served from /media/), but never image-processed. */
+const DOC_EXT = /\.pdf$/i;
 
 /** Normalise an uploads URL and register it for download; returns local path. */
 function localImage(src) {
@@ -50,7 +53,8 @@ function localImage(src) {
     return null;
   }
   if (!/(^|\.)hpplotre\.sk$/.test(url.hostname)) return null;
-  if (!url.pathname.startsWith("/wp-content/uploads/") || !IMG_EXT.test(url.pathname)) return null;
+  if (!url.pathname.startsWith("/wp-content/uploads/") || !(IMG_EXT.test(url.pathname) || DOC_EXT.test(url.pathname))) return null;
+  url.search = "";
   url.protocol = "https:";
   url.hostname = "hpplotre.sk";
   const rel = decodeURIComponent(url.pathname.replace("/wp-content/uploads/", ""))
@@ -72,7 +76,7 @@ function rewriteHref(href) {
     if (/(^|\.)hpplotre\.sk$/.test(url.hostname)) {
       if (url.pathname.startsWith("/wp-content/")) {
         url.protocol = "https:";
-        const img = IMG_EXT.test(url.pathname) ? localImage(url.href) : null;
+        const img = IMG_EXT.test(url.pathname) || DOC_EXT.test(url.pathname) ? localImage(url.href) : null;
         return img ?? url.href;
       }
       const p = url.pathname.toLowerCase().replace(/\/+$/, "") || "/";
@@ -359,7 +363,7 @@ async function downloadImages() {
         if (!res.ok) throw new Error(String(res.status));
         await mkdir(path.dirname(dest), { recursive: true });
         await writeFile(dest, Buffer.from(await res.arrayBuffer()));
-        await trimTransparentBorders(dest); // empty transparent margins would become page padding
+        if (IMG_EXT.test(dest)) await trimTransparentBorders(dest); // empty transparent margins would become page padding
         ok++;
       } catch (e) {
         failed.push(`${remote} (${e.message})`);

@@ -39,6 +39,8 @@ type LinkButtonProps = CommonProps &
   Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { href: string };
 
 const isExternal = (href: string) => /^(https?:|mailto:|tel:)/.test(href);
+/** Same-site files (PDF specs in /media/) are documents, not routes: plain link, new tab. */
+const isFile = (href: string) => /\.(pdf|mp4|zip)(\?|#|$)/i.test(href);
 
 /** A link that looks like a button. External links open in a new tab with an sr-only hint. */
 export function ButtonLink({ href, variant, size, arrow, className, children, ...rest }: LinkButtonProps) {
@@ -49,8 +51,8 @@ export function ButtonLink({ href, variant, size, arrow, className, children, ..
       {arrow && <Icon name="arrow-right" className="size-4 shrink-0" />}
     </>
   );
-  if (isExternal(href)) {
-    const newTab = href.startsWith("http");
+  if (isExternal(href) || isFile(href)) {
+    const newTab = href.startsWith("http") || isFile(href);
     return (
       <a
         href={href}
