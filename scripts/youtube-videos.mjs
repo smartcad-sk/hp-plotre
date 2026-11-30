@@ -22,7 +22,7 @@ export const VIDEO_YOUTUBE = {
   "2023/11/XL-3800-video.mp4": "",
   "2022/01/2021-12_HP-DesignJet-Z9-plus-Pro.mp4": "",
   "2021/12/2021-12_HP-DesignJet-Z6-Pro.mp4": "",
-  "2020/06/2020_Planografia.mp4": "",
+  "2020/06/2020_Planografia.mp4": "OEfJGPHFKEk",
   "2025/04/atramenty-T850T950-video.mp4": "",
   "2025/04/vodeodolnost-pigmentovych-atramentov.mp4": "",
   "2025/04/T950-video-.mp4": "",
