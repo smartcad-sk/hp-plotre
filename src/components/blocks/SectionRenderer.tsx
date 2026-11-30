@@ -68,7 +68,7 @@ export function SectionRenderer({
               return (
                 <Section key={s.id + i} aria-labelledby={only.title ? headingId : undefined}>
                   <Container>
-                  <div className={cn("grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8", cardSurface, cardPadding)}>
+                  <div className={cn("grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8", !s.plain && cn(cardSurface, cardPadding))}>
                     <Image
                       src={only.image.src}
                       alt={only.image.alt}
@@ -80,7 +80,7 @@ export function SectionRenderer({
                     />
                     <div className="space-y-4">
                       {only.title && (
-                        <Heading id={headingId} level={2} size="md" className={cardHeading}>
+                        <Heading id={headingId} level={2} size={s.plain ? "lg" : "md"} className={s.plain ? "text-brand-900" : cardHeading}>
                           {tidyHeading(only.title)}
                         </Heading>
                       )}

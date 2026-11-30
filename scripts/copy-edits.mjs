@@ -22,7 +22,12 @@ function systematic(html) {
     .replace(/(?:\s|&nbsp;)*&lt;&lt;/g, "")
     .replace(/»(?:\s|&nbsp;)*|(?:\s|&nbsp;)*«/g, "")
     .replace(/CHCEM OBJEDNAŤ cez e-shop(?:&nbsp;|\s)*/g, "Objednať v e-shope")
-    .replace(/TECHNICKÁ ŠPECIFIKÁCIA/g, "Technická špecifikácia");
+    .replace(/TECHNICKÁ ŠPECIFIKÁCIA/g, "Technická špecifikácia")
+    // One address per role (owner): obchod@ for sales, servis@ for service. Obfuscated "(a)" texts
+    // and the old hw@ mailbox are replaced by the real, clickable addresses.
+    .replace(/obchod<a href="mailto:hw@smartcad\.sk">\(a\)smartcad\.sk<\/a>/g, '<a href="mailto:obchod@smartcad.sk">obchod@smartcad.sk</a>')
+    .replace(/<a href="mailto:hw@smartcad\.sk">servis\(a\)smartcad\.sk<\/a>/g, '<a href="mailto:servis@smartcad.sk">servis@smartcad.sk</a>')
+    .replace(/hw@smartcad\.sk/g, "servis@smartcad.sk");
   // "stav: UKONČENÁ VÝROBA" at the end of discontinued models → a clear note at the top.
   if (/<p>\s*stav:\s*UKONČENÁ VÝROBA\s*<\/p>/i.test(out)) {
     out = "<p><strong>Výroba ukončená</strong></p>" + out.replace(/<p>\s*stav:\s*UKONČENÁ VÝROBA\s*<\/p>/gi, "");
@@ -277,6 +282,9 @@ const STEP_LISTS = [
   },
 ];
 
+/** Single image+text slides shown as free text, not in a card (owner). */
+const PLAIN_SLIDES = [{ route: "/", title: "Sme autorizovaný servisný partner spoločnosti HP" }];
+
 const PLAIN_COLUMNS = [{ route: "/stary_za_novy", title: "Ekologický zber a recyklácia" }];
 
 /** Bazár: price as "690 € bez DPH" right under the heading, long spec bullets split. */
@@ -349,6 +357,11 @@ export function applyCopyEdits(pages, posts) {
     if (sec) sec.steps = items;
     else missed.push(`${route}: steps "${excerpt}"`);
   }
+  for (const { route, title } of PLAIN_SLIDES) {
+    const sec = pages.find((x) => x.route === route)?.sections.find((s) => s.type === "slider" && s.slides.some((sl) => sl.title === title));
+    if (sec) sec.plain = true;
+    else missed.push(`${route}: slide "${title}"`);
+  }
   for (const { route, title } of PLAIN_COLUMNS) {
     const col = pages.find((x) => x.route === route)?.sections.flatMap((s) => s.columns ?? []).find((c) => c.title === title);
     if (col) col.plain = true;
@@ -372,7 +385,20 @@ const CATEGORY_COPY = {
   "Grafické tlačiarne": "Profesionálna tlač fotografií, plátna a grafiky pre fotografov a dizajnérov.",
   "Latexové tlačiarne": "Latexové tlačiarne HP na tlač reklamy a polepov – od HP Latex 115 po R2000.",
   "Vyrezávacie plotre": "Rezacie plotre Summa s tangenciálnym alebo drag systémom.",
+  "Skladačka výkresov": "Skladačky ROWE – rýchle, tiché a presné skladanie výkresov do formátu A4.",
 };
+
+/** Category order on the overview (owner, 2026). */
+const CATEGORY_ORDER = [
+  "Technické tlačiarne",
+  "Produkčné tlačiarne",
+  "Multifunkčné tlačiarne",
+  "Grafické tlačiarne",
+  "Latexové tlačiarne",
+  "Skladačka výkresov",
+  "Vyrezávacie plotre",
+  "Veľkoformátové skenery",
+];
 
 function linksFrom(html) {
   const $ = cheerio.load(html ?? "", null, false);
@@ -417,11 +443,24 @@ function portfolio(pages) {
   for (const extra of [fromPage("/latex", "Latexové tlačiarne", "335"), fromPage("/vyrezavacie-plotre", "Vyrezávacie plotre", "summa-S2")]) {
     if (extra?.models.length) cats.push(extra);
   }
+  // The folder page has no per-model columns: one category for the ROWE VarioFold Compact.
+  const folder = pages.find((x) => x.route === "/skladacky-vykresov");
+  const folderImg = folder?.sections.flatMap((s) => s.columns ?? []).find((c) => c.image?.src.includes("variofold"))?.image;
+  if (folder) {
+    cats.push({
+      title: "Skladačka výkresov",
+      href: "/skladacky-vykresov",
+      image: folderImg,
+      models: [{ label: "ROWE VarioFold Compact", href: "/skladacky-vykresov" }],
+    });
+  }
+  const rank = (t) => (CATEGORY_ORDER.indexOf(t) + 1 || 99);
+  cats.sort((a, b) => rank(a.title) - rank(b.title));
 
   const section = {
     type: "portfolio",
     id: grid.id,
-    title: band.title,
+    title: "Aktuálne portfólio pre rok 2026",
     categories: cats.map((c) => ({ ...c, description: CATEGORY_COPY[c.title] ?? "" })),
   };
   page.sections.splice(i, grid === band ? 1 : 2, section);

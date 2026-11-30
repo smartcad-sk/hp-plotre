@@ -18,7 +18,7 @@ export const site = {
   phone: "+421 940 636 489",
   phoneDisplay: "0940 636 489",
   email: "obchod@smartcad.sk",
-  serviceEmail: "hw@smartcad.sk",
+  serviceEmail: "servis@smartcad.sk",
   eshop: "https://kancelaria.smartcad.sk",
   bazaar: "https://kancelaria.smartcad.sk/bazar-plotrov/",
   gdpr: "https://www.smartcad.sk/gdpr",
@@ -37,13 +37,6 @@ export type NavItem = {
   description?: string;
   children?: NavItem[];
 };
-
-/** Product pages listed in the footer (the main menu links to the overview only). */
-export const productNav: NavItem[] = [
-  { label: "Skladačky výkresov", href: "/skladacky-vykresov" },
-  { label: "Latex", href: "/latex" },
-  { label: "Vyrezávacie plotre", href: "/vyrezavacie-plotre" },
-];
 
 /** Service pages; "Rady a návody" stays reachable from the footer only. */
 const serviceNav: NavItem[] = [
@@ -67,23 +60,34 @@ export const mainNav: NavItem[] = [
   { label: "Kontakt", href: "/kontakt" },
 ];
 
+/** Footer columns in the owner's order (2026). "Rady a návody" is no longer linked here. */
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Produkty",
-    items: [{ label: "Plotre a skenery", href: "/velkoformatove-tlaciarne" }, ...productNav],
+    items: [
+      { label: "Plotre a skenery", href: "/velkoformatove-tlaciarne" },
+      { label: "Skladačky výkresov", href: "/skladacky-vykresov" },
+      { label: "Latexové plotre", href: "/latex" },
+      { label: "Vyrezávacie plotre", href: "/vyrezavacie-plotre" },
+      { label: "Bazár plotrov", href: site.bazaar, external: true },
+    ],
   },
   {
     title: "Služby",
-    items: [{ label: "Služby a technická podpora", href: "/smart-sluzby" }, ...serviceNav, { label: "Rady a návody", href: "/smart-sluzby/rady_tipy" }],
+    items: [
+      { label: "Služby a technická podpora", href: "/smart-sluzby" },
+      { label: "Výmena starého plotra za nový", href: "/stary_za_novy" },
+      { label: "Planografia", href: "/plotrovanie" },
+      { label: "Diagnostika a servis plotra", href: "/diagnostika-plotra" },
+      { label: "Ovládače pre HP plotre", href: "/smart-sluzby/ovladace-pre-hp-plotre" },
+    ],
   },
   {
     title: "Ďalšie",
     items: [
-      { label: "Planografia", href: "/plotrovanie" },
-      blogNav,
       { label: "Kontakt", href: "/kontakt" },
-      { label: "Bazár plotrov", href: site.bazaar, external: true },
       { label: "E-shop", href: site.eshop, external: true },
+      blogNav,
       { label: "Ochrana osobných údajov (GDPR)", href: site.gdpr, external: true },
     ],
   },

@@ -106,7 +106,9 @@ function Column({ col, dark, headingLevel }: { col: ContentColumn; dark: boolean
   }
 
   if (imageOnly && col.image) {
+    // Centred vertically against the text column beside it (e.g. the SEWA certificate).
     return (
+      <div className="flex h-full items-center justify-center">
       <MaybeLink href={col.image.href} label={imageLinkLabel(col)}>
       <Image
         src={col.image.src}
@@ -118,6 +120,7 @@ function Column({ col, dark, headingLevel }: { col: ContentColumn; dark: boolean
         style={{ maxWidth: col.image.width ? `min(100%, ${col.image.width}px)` : undefined }}
       />
       </MaybeLink>
+      </div>
     );
   }
 
@@ -154,8 +157,7 @@ function Column({ col, dark, headingLevel }: { col: ContentColumn; dark: boolean
         isPanel && panelTone === "brand-strong" && "bg-brand-700 text-white",
         isPanel && panelTone === "brand-dark" && "bg-brand-800 text-white",
         !isPanel && !dark && !col.plain && cn(cardSurface, cardPadding),
-        col.plain && "py-2",
-      )}
+        col.plain && "py-2",      )}
     >
       {iconAside ? <div className="shrink-0">{image}</div> : image}
       <div className={cn("flex flex-1 flex-col gap-4", iconAside && "min-w-0")}>
