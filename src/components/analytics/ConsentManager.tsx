@@ -169,8 +169,8 @@ export function ConsentManager() {
         <Button size="sm" onClick={() => save({ analytics: true, marketing: true })}>
           Prijať všetko
         </Button>
-        {/* Same style as "Prijať všetko": rejecting must be as easy and as visible as accepting. */}
-        <Button size="sm" onClick={() => save({ analytics: false, marketing: false })}>
+        {/* Same size and place as "Prijať všetko", clearly readable (owner's choice: outlined, not filled). */}
+        <Button size="sm" variant="outline" onClick={() => save({ analytics: false, marketing: false })}>
           Odmietnuť
         </Button>
         {details ? (

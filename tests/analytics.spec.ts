@@ -38,12 +38,14 @@ test("consent can be reopened from the footer", async ({ page }) => {
   await expect(banner.getByRole("checkbox", { name: /Štatistiky/ })).toBeChecked();
 });
 
-test("accept and reject look the same (no nudging)", async ({ page }) => {
+test("reject is on the first layer and as large as accept", async ({ page }) => {
   await page.goto("/");
   const banner = page.getByRole("dialog", { name: "Súbory cookie" });
-  const accept = await banner.getByRole("button", { name: "Prijať všetko" }).getAttribute("class");
-  const reject = await banner.getByRole("button", { name: "Odmietnuť" }).getAttribute("class");
-  expect(reject).toBe(accept);
+  const accept = await banner.getByRole("button", { name: "Prijať všetko" }).boundingBox();
+  const reject = await banner.getByRole("button", { name: "Odmietnuť" }).boundingBox();
+  expect(reject).not.toBeNull();
+  expect(reject!.height).toBe(accept!.height);
+  expect(reject!.width).toBeGreaterThanOrEqual(accept!.width * 0.75);
 });
 
 test("withdrawing consent deletes Google Analytics and Ads cookies", async ({ page, context, baseURL }) => {
