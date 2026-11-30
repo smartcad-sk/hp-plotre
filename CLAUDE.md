@@ -33,7 +33,9 @@ Content language is **Slovak** (`lang="sk"`); keep all UI copy in Slovak.
 - Design tokens live in `src/app/globals.css` (`@theme`). **Never hard-code colors/spacing** in components –
   use the tokens (`bg-brand-600`, `text-ink`, …). Imported per-section background colors are mapped to tokens via
   `toneFromColor()`.
-- Images: imported to `public/media/` and served through `next/image`. PDFs/videos stay on the original host.
+- Images: imported to `public/media/` and served through `next/image`. PDFs are imported to `public/media/` too.
+  Videos (MP4, ~336 MB) still point to the original WordPress host (`hpplotre.sk/wp-content/uploads/`) and need
+  their own hosting before the domain switches to Vercel.
 
 ## Conventions
 - Server Components by default; add `"use client"` only for interactivity (mobile nav, slider, video facade).
