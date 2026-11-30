@@ -11,6 +11,7 @@
  *    A rewrite whose snippet is no longer found is reported (content changed on the live site).
  */
 import * as cheerio from "cheerio";
+import { applyYouTube } from "./youtube-videos.mjs";
 
 const MARKER = /^[\s ]*(?:↘|›|–|•|-(?=\s))[\s ]*/;
 
@@ -354,6 +355,8 @@ export function applyCopyEdits(pages, posts) {
     }
     if (!hits) missed.push(`${r.route}: "${r.find.slice(0, 50)}"`);
   }
+
+  applyYouTube(all); // MP4s from the old host → YouTube once their IDs are filled in
 
   const bazar = pages.find((p) => p.route === "/bazar-plotrov");
   if (bazar) bazaar(bazar);
