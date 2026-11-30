@@ -38,10 +38,11 @@ export type NavItem = {
   children?: NavItem[];
 };
 
-/** Service pages; "Rady a návody" stays reachable from the footer only. */
+/** Service sub-menu – same order as the footer's "Služby" column (owner). */
 const serviceNav: NavItem[] = [
-  { label: "Diagnostika a servis plotra", href: "/diagnostika-plotra" },
   { label: "Výmena starého plotra za nový", href: "/stary_za_novy" },
+  { label: "Planografia", href: "/plotrovanie" },
+  { label: "Diagnostika a servis plotra", href: "/diagnostika-plotra" },
   { label: "Ovládače pre HP plotre", href: "/smart-sluzby/ovladace-pre-hp-plotre" },
 ];
 
@@ -55,7 +56,6 @@ export const mainNav: NavItem[] = [
   { label: "Produkty", href: "/velkoformatove-tlaciarne" },
   { label: "Služby a technická podpora", href: "/smart-sluzby", children: serviceNav },
   { label: "Bazár plotrov", href: site.bazaar, external: true },
-  { label: "Planografia", href: "/plotrovanie" },
   blogNav,
   { label: "Kontakt", href: "/kontakt" },
 ];
