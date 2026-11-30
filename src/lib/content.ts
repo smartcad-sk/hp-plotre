@@ -37,6 +37,8 @@ export type ContentSection =
       type: "slider";
       id: string;
       slides: { image?: ContentImage; title?: string; excerpt?: string; button?: ContentLink; link?: string }[];
+      /** Single image+text slide shown as free text instead of a card. */
+      plain?: boolean;
     }
   | { type: "video"; id: string; youtubeId?: string; src?: string; title?: string }
   | { type: "html"; id: string; html: string }

@@ -2665,7 +2665,7 @@
         "columns": [
           {
             "span": 4,
-            "html": "<p><strong>smartCAD s.r.o.</strong></p><p>Sídlo: Čajakova 19 , 811 05 Bratislava<br>Pobočka: Zvolenská cesta 14, 974 03 Banská Bystrica</p><p>IČO: 44 743 289 <br>IČ DPH: SK2022818457</p><p>tel.: 00421(0)940 636 482<br>email: <a href=\"mailto:hw@smartcad.sk\">servis(a)smartcad.sk</a></p>"
+            "html": "<p><strong>smartCAD s.r.o.</strong></p><p>Sídlo: Čajakova 19 , 811 05 Bratislava<br>Pobočka: Zvolenská cesta 14, 974 03 Banská Bystrica</p><p>IČO: 44 743 289 <br>IČ DPH: SK2022818457</p><p>tel.: 00421(0)940 636 482<br>email: <a href=\"mailto:servis@smartcad.sk\">servis@smartcad.sk</a></p>"
           },
           {
             "span": 3,
@@ -6769,7 +6769,7 @@
       {
         "type": "portfolio",
         "id": "layers-widget-column-8",
-        "title": "Aktuálne portfólio plotrov pre rok 2026",
+        "title": "Aktuálne portfólio pre rok 2026",
         "categories": [
           {
             "title": "Technické tlačiarne",
@@ -6828,54 +6828,6 @@
             "description": "Plotre na tlač výkresov CAD, GIS a projektovej dokumentácie – pre architektúru, strojárstvo a stavebníctvo."
           },
           {
-            "title": "Multifunkčné tlačiarne",
-            "image": {
-              "src": "/media/2023/10/T950.1.png",
-              "alt": "",
-              "width": 2293,
-              "height": 1663
-            },
-            "models": [
-              {
-                "label": "HP DesignJet T830 Multifunction Printer",
-                "href": "/hp-designjet-t830-printer"
-              },
-              {
-                "label": "HP DesignJet T850 MFP",
-                "href": "/t850-mfp"
-              },
-              {
-                "label": "HP DesignJet T950 MFP",
-                "href": "/t950_mfp"
-              },
-              {
-                "label": "HP DesignJet T2600 Multifunction Printer Series",
-                "href": "/hp-designjet-t2600-multifunction-printer-series"
-              }
-            ],
-            "description": "Tlač, kopírovanie a skenovanie v jednom zariadení – skenuje, kopíruje a tlačí na 1 klik."
-          },
-          {
-            "title": "Veľkoformátové skenery",
-            "image": {
-              "src": "/media/2022/01/HP-SD-Pro.png",
-              "alt": "",
-              "width": 575,
-              "height": 600
-            },
-            "models": [
-              {
-                "label": "HP SD Pro 44-in Scanner",
-                "href": "/hp-sd-pro-scanner"
-              },
-              {
-                "label": "HP HD Pro 42-in Scanner",
-                "href": "/hp-hd-pro2-scanner"
-              }
-            ],
-            "description": "Samostatné veľkoformátové skenery na digitalizáciu výkresov a grafických predlôh."
-          },
-          {
             "title": "Produkčné tlačiarne",
             "image": {
               "src": "/media/2023/10/XL3800.png",
@@ -6902,6 +6854,34 @@
               }
             ],
             "description": "Výkonné tlačiarne pre veľké objemy technickej aj grafickej tlače."
+          },
+          {
+            "title": "Multifunkčné tlačiarne",
+            "image": {
+              "src": "/media/2023/10/T950.1.png",
+              "alt": "",
+              "width": 2293,
+              "height": 1663
+            },
+            "models": [
+              {
+                "label": "HP DesignJet T830 Multifunction Printer",
+                "href": "/hp-designjet-t830-printer"
+              },
+              {
+                "label": "HP DesignJet T850 MFP",
+                "href": "/t850-mfp"
+              },
+              {
+                "label": "HP DesignJet T950 MFP",
+                "href": "/t950_mfp"
+              },
+              {
+                "label": "HP DesignJet T2600 Multifunction Printer Series",
+                "href": "/hp-designjet-t2600-multifunction-printer-series"
+              }
+            ],
+            "description": "Tlač, kopírovanie a skenovanie v jednom zariadení – skenuje, kopíruje a tlačí na 1 klik."
           },
           {
             "title": "Grafické tlačiarne",
@@ -7013,6 +6993,23 @@
             "description": "Latexové tlačiarne HP na tlač reklamy a polepov – od HP Latex 115 po R2000."
           },
           {
+            "title": "Skladačka výkresov",
+            "href": "/skladacky-vykresov",
+            "image": {
+              "src": "/media/2021/06/rowe-offline_faltmaschine-offline_foldingsystem-variofoldcompact---kopia.jpg",
+              "alt": "",
+              "width": 490,
+              "height": 325
+            },
+            "models": [
+              {
+                "label": "ROWE VarioFold Compact",
+                "href": "/skladacky-vykresov"
+              }
+            ],
+            "description": "Skladačky ROWE – rýchle, tiché a presné skladanie výkresov do formátu A4."
+          },
+          {
             "title": "Vyrezávacie plotre",
             "href": "/vyrezavacie-plotre",
             "image": {
@@ -7032,6 +7029,26 @@
               }
             ],
             "description": "Rezacie plotre Summa s tangenciálnym alebo drag systémom."
+          },
+          {
+            "title": "Veľkoformátové skenery",
+            "image": {
+              "src": "/media/2022/01/HP-SD-Pro.png",
+              "alt": "",
+              "width": 575,
+              "height": 600
+            },
+            "models": [
+              {
+                "label": "HP SD Pro 44-in Scanner",
+                "href": "/hp-sd-pro-scanner"
+              },
+              {
+                "label": "HP HD Pro 42-in Scanner",
+                "href": "/hp-hd-pro2-scanner"
+              }
+            ],
+            "description": "Samostatné veľkoformátové skenery na digitalizáciu výkresov a grafických predlôh."
           }
         ]
       },
@@ -7333,7 +7350,8 @@
             "title": "Sme autorizovaný servisný partner spoločnosti HP",
             "excerpt": "<p>Logo <strong>HP Amplify Power Partner</strong> znamená, že sa o vás stará spoločnosť, ktorá spĺňa najprísnejšie kritériá HP a absolvovala školenia na predaj a podporu produktov HP.</p><ul><li><strong>Najnovšie technológie</strong> – sme v neustálom kontakte so spoločnosťou HP, takže máte prístup ku všetkým novinkám, ktoré sú zárukou dlhodobej návratnosti investícií.</li><li><strong>Riešenia na mieru</strong> – certifikácie a znalosť produktov HP nám umožňujú navrhnúť riešenie presne pre vaše potreby.</li><li><strong>Vysokokvalitný zákaznícky servis</strong> – rady, technológie aj služby navrhnuté s ohľadom na zákazníka.</li></ul><p>Vy sa môžete sústrediť na to, čo je pre vás najdôležitejšie.</p>"
           }
-        ]
+        ],
+        "plain": true
       },
       {
         "type": "slider",
@@ -7379,7 +7397,7 @@
         "columns": [
           {
             "span": 4,
-            "html": "<p><strong>smartCAD s.r.o.</strong></p><p>Čajakova 19<br>811 05 Bratislava</p><p>IČO: 44 743 289 <br>IČ DPH: SK2022818457</p><p>tel.: <strong>0940 636 489</strong><br>email: obchod<a href=\"mailto:hw@smartcad.sk\">(a)smartcad.sk</a></p>"
+            "html": "<p><strong>smartCAD s.r.o.</strong></p><p>Čajakova 19<br>811 05 Bratislava</p><p>IČO: 44 743 289 <br>IČ DPH: SK2022818457</p><p>tel.: <strong>0940 636 489</strong><br>email: <a href=\"mailto:obchod@smartcad.sk\">obchod@smartcad.sk</a></p>"
           },
           {
             "span": 7,
