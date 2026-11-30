@@ -5,7 +5,31 @@ import { Icon } from "@/components/ui/Icon";
 const linkClass =
   "inline-flex min-h-11 items-center gap-2 break-all font-medium text-brand-700 underline underline-offset-4 hover:text-brand-900";
 
-/** Phone + e-mail with icons – the same look next to the contact form and on /kontakt. */
+/** "Obchod:" / "Servis:" – plain text before the address, so only the address is the link. */
+function MailRow({ label, email }: { label?: string; email: string }) {
+  if (!label) {
+    return (
+      <a href={`mailto:${email}`} className={linkClass}>
+        <Icon name="mail" className="size-5 shrink-0" />
+        {email}
+      </a>
+    );
+  }
+  return (
+    <span className="flex flex-wrap items-center gap-x-2">
+      <Icon name="mail" className="size-5 shrink-0 text-brand-700" />
+      <span className="text-ink-muted">{label}:</span>
+      <a href={`mailto:${email}`} className={linkClass}>
+        {email}
+      </a>
+    </span>
+  );
+}
+
+/**
+ * Phone + e-mail with icons – the same look next to the contact form and on /kontakt.
+ * With `service`, both role addresses are listed and labelled (Obchod / Servis).
+ */
 export function ContactLinks({ className, service = false }: { className?: string; service?: boolean }) {
   return (
     <ul className={cn("space-y-1", className)}>
@@ -16,20 +40,11 @@ export function ContactLinks({ className, service = false }: { className?: strin
         </a>
       </li>
       <li>
-        <a href={`mailto:${site.email}`} className={linkClass}>
-          <Icon name="mail" className="size-5 shrink-0" />
-          {site.email}
-        </a>
+        <MailRow label={service ? "Obchod" : undefined} email={site.email} />
       </li>
       {service && (
         <li>
-          <a href={`mailto:${site.serviceEmail}`} className={linkClass}>
-            <Icon name="mail" className="size-5 shrink-0" />
-            <span>
-              <span className="text-ink-muted no-underline">Servis: </span>
-              {site.serviceEmail}
-            </span>
-          </a>
+          <MailRow label="Servis" email={site.serviceEmail} />
         </li>
       )}
     </ul>
